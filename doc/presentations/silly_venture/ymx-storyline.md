@@ -1,111 +1,66 @@
-# YMX - streaming chiptunes on the Atari ST
+# Streaming chiptunes on the Atari ST
 
-I designed YMX around a player that streams prepared register data
-to the YM2149. A tracker can compute a complex instrument's behavior
-offline and store the register values as table rows. The player can
-use the same frame and tick procedures for different instruments.
-
-To limit memory use, I wanted to decode the packed data a part at a
-time during playback. My target was a compression ratio close to
-ZX0's, with a decoder optimized for the 68000.
-
-I also wanted a common model for timer effects. To play a SID voice
-or a digidrum, the player writes a sequence of values to a YM2149
-volume register, one value per timer tick.
+A tracker can calculate every note and volume before export. How can
+the ST play the result without unpacking the whole tune into RAM?
 
 ## YM5 and YM6
 
-Arnaud Carré's YM5 and YM6 formats for ST-Sound start with the sound
-chip settings recorded a frame at a time. They also carry information
-for effects that run between frames. In YM6, spare bits in the frame
-identify the effect and its timing. I kept the idea of one row per
-frame and made the timer operations explicit.
-[Arnaud Carré's YM format notes][ym] · [YMXS import rules][import]
+Arnaud Carré's [YM formats][ym] record register values once per frame.
+YM6 uses spare bits to identify effects and their timing between
+frames. [YMXS import][import] turns those bits into timer operations.
 
 ## Tat's minymiser
 
-Steven Tattersall's minymiser was the playback inspiration. Tat groups
-a register dump by register, compresses the streams, and decodes them
-during playback through small rolling buffers. The ST can read a new
-set of values each frame while keeping only a portion of the decoded
-tune in memory. I wanted to use that approach for tunes with timer
-effects as well. [Tat's minymiser notes][minymiser]
+Steven Tattersall's [minymiser][minymiser] groups values by register.
+It compresses each stream and decodes a few values at a time into a
+rolling buffer. Each frame reads across the buffers. The player can
+discard earlier values as it plays.
 
 ## From ZX0 to ST4
 
-I tried Einar Saukas's ZX0 first. The decoder I tried unpacked the
-data in one pass. For playback I needed to decode part of a stream,
-pause, then resume on a later frame. I tried that with ST1, which
-added resumable decoding on the 68000 for ZX1, Saukas's successor
-to ZX0. A rolling buffer kept only the recent output.
-[ZX0][zx0] · [ZX1][zx1] · [ST1][st1]
+[ZX0][zx0] set the compression target. The decoder in the first
+experiment unpacked the whole stream in one pass. [ST1][st1] added
+pause and resume on the 68000 for [ZX1][zx1], Einar Saukas's successor
+to ZX0. Playback could now spread the work across frames.
 
-ST1 still read ZX1, a byte-oriented format designed for 8-bit machines.
-ST4 split the compressed data into four streams and added units of one,
-two or four bytes. The 68000 could then refill its bit buffer a word at
-a time and copy aligned literal data in words or longwords. The first
-YMX player came from the `.yx6` player developed alongside ST4.
-[ST4][st4] · [YMX history][history]
+ZX1 interleaves bytes. [ST4][st4] separates bits, literals and two
+kinds of offsets into four streams. Units of one, two or four bytes
+let the 68000 refill a bit buffer by the word and copy aligned literals
+as words or longwords. [YMX][history] began with ST4's `.yx6` player.
 
 ## A row per frame, a row per tick
 
-The tune table has a row for each frame. The player first performs any
-timer operations in the row. These start, retune, stop or remap an
-effect. The player then writes the YM2149 sound registers the row sets,
-such as a voice's volume. The tune sets the frame rate. An effect's
-prescaler and count select its tick rate from a large, fixed set of
-rates derived from the MFP clock. [YMXS specification][ymxs]
+A **frame** reads a tune row. The player applies timer operations
+before writing the sound registers set in the row. The tune sets the
+frame rate. Each effect uses a prescaler and count to divide the MFP
+clock down to its tick rate.
 
-At each tick the player reads the next row of the effect's source.
-The mapping passes each value through unchanged or uses it as a key
-in a lookup table. The target writes the resulting values to the
-YM2149 registers it selects.
+A **tick** reads a source row. The mapping passes values through or
+looks them up. The target selects the YM2149 registers to write.
 
-```text
-source row -> mapping (optional lookups) -> target register writes
-```
-
-A square-wave SID source has one column with a volume level followed
-by zero. The player repeats those two rows. For a digidrum, the
-player reads one column of sample levels once. In the digidrum test
-tune, both effects target voice A's volume register. The player
-stops the SID effect on the frame that starts the drum.
-[YMXS digidrum test tune][drum]
+In the [digidrum example][drum], a SID effect alternates a volume
+level and zero on voice A. The frame that stops the SID starts the
+drum on the same volume register. Each tick now writes one sample
+level. The drum plays once.
 
 ## Instrument data
 
-A tracker can combine an arpeggio, vibrato and a volume curve in
-one instrument. It can calculate the tone period and volume for
-each tick offline. The source table has a column for the low part
-of the period, one for the high part and one for the volume.
-
-Changing the arpeggio or vibrato changes the values in the source
-table. The player uses the same voice target to write the period
-and volume. The timer rate sets how often the player reads a row,
-applies its mapping and writes the registers.
-
-A lookup on the volume column can change the level while the period
-values pass through unchanged. A later frame can select a different
-volume lookup without restarting the source.
-[YMXS transformation example][fade]
+For vibrato with an arpeggio and a fade, export three columns per
+source row. The first two encode the low and high parts of the tone
+period. The last sets the volume. A frame can select a new
+[volume lookup][fade] while the pitch sequence continues.
 
 ## How the four projects fit
 
-**YMXS** defines the tune data and what the player does on a frame
-or a tick. A tracker can write the tune as JSON or CSV. **YMXR**
-encodes that tune for the Atari ST and plays it on the 68000. Its tools
-can package a tune as an SNDH file or a runnable TOS program.
-[YMXS][ymxs] · [YMXR][ymxr]
+[YMXS][ymxs] defines the rows and playback rules. [YMXR][ymxr] encodes
+the tune for the 68000 and packages it as SNDH or a TOS program.
 
-**DTX** defines how YMXR's tables are stored and read row by row.
-**ST4** compresses the changing columns of the frame table so the
-DTX reader can decode them as playback advances. YMXR stores the
-effect sources in separate, unpacked DTX tables for the timer ticks.
-[DTX][dtx] · [ST4][st4] · [YMXR tune file layout][ymxr-format]
+In the [DTX3 example](YMXR%20and%20RhYMe%20architecture.svg), the
+[DTX][dtx] reader unpacks [ST4][st4] streams as the tune advances.
+The [tune file][ymxr-format] also contains unpacked DTX1 sources.
+An interrupt can read a source row without unpacking a tune row.
 
-I can start with a YM dump or write a tune from scratch. In both
-cases, YMXS defines the frame rows and timer sources. Another player
-can use those same rows and sources with a different file layout.
+The timeline and counts below cover the period of the talk.
 
 ## Development timeline
 

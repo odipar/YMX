@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title description">
-<title id="title">YMX architecture</title>
-<desc id="description">The RhYMe export group prepares a YMXS tune and uses the YMXR tools to package it as SNDH or a TOS program. Tune file data includes the DTX3 tune table and DTX1 sources. In Atari ST playback, a frame applies a DTX3 row, writes registers, controls MFP timers and selects the active mapping. Each timer tick reads a DTX1 source row and applies the active mapping to its last value. Both paths write to the YM2149.</desc>
+<title id="title">From RhYMe to the YM2149</title>
+<desc id="description">A DTX3 example. The host calls the player once per frame. Each frame applies timer operations before register writes. An MFP interrupt reads a DTX1 row, maps its last value and writes the target registers.</desc>
 <rect width="1280" height="720" fill="#101B20"/>
-<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">YMX architecture</text>
+<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">From RhYMe to the YM2149</text>
 <rect x="72" y="149" width="150" height="504" fill="#1C302D" stroke="#425B56" stroke-width="1.5"><title>RhYMe export group</title></rect>
 <rect x="250" y="149" width="191" height="504" fill="#243735" stroke="#425B56" stroke-width="1.5"><title>Tune file data group</title></rect>
 <rect x="469" y="149" width="739" height="504" fill="#17272B" stroke="#425B56" stroke-width="1.5"><title>Atari ST playback group</title></rect>

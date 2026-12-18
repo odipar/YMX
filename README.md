@@ -1,242 +1,113 @@
-# YMX - chiptunes for the Atari ST, in four repositories
+# YMX - Atari ST chiptunes
 
-## Read this first
+To play a YM dump, download [YMXR](https://github.com/odipar/YMXR/releases).
+Unzip the tools for your platform, put them on your path and run
 
-**AI wrote most of YMX.** Claude (Anthropic's Claude Code) wrote this
-document, and the format, the players and the tools in this repository's
-history, under Robbert van Dalen's direction: he requested, read and
-merged every change. [LICENSE](LICENSE) is the terms, and its
-attribution records who did what. Whether to use software written that
-way is the reader's decision, and this section is here so that the
-decision is informed.
+```bash
+ym-to-ymxs < tune.ym | ymxs-to-prg > TUNE.PRG
+```
 
-What it is built on is older than it. The Atari ST chiptune scene comes
-first: the musicians and coders who worked out what three voices and a
-noise generator could be made to do. Arnaud Carré's YM format and
-ST-Sound recorded those tunes. GwEm's maxYMiser is the tracker the scene
-writes them in, Steven Tattersall's MinYMiser is the model for the
-player, and Einar Saukas's ZX1 is the compressor underneath.
+Run `TUNE.PRG` on an Atari ST or in Hatari. Press SPACE or ESC to stop.
+For an SNDH music file, use `ymxs-to-sndh` in place of `ymxs-to-prg` and
+save the output as `tune.sndh`.
 
-## What YMX is
-
-The Atari ST plays music on a Yamaha YM2149 sound chip: three voices
-and a noise generator. The timers of its MC68901, the MFP, run effects
-that change the chip faster than once a frame, such as a sample or a
-SID voice. The chiptunes of the ST scene are written for those two
-chips, and a program on the ST's 68000 processor, the player, plays
-them.
-
-YMX is a family of four repositories: a specification of a tune, a
-player for the Atari ST, and the two formats a tune file is built on.
-Each repository defines one thing, and this document defines how they
-fit.
-
-This repository is the document. The format, the player and the tools it
-used to contain are replaced by
-[YMXR](https://github.com/odipar/YMXR); [Where the code
-went](#where-the-code-went) names each part and where it is now.
-
-## Where to start
-
-| to | start with |
-|---|---|
-| convert a YM dump and play it on an ST or an emulator | [YMXR](https://github.com/odipar/YMXR) |
-| write a tracker, a converter or a second player | [YMXS](https://github.com/odipar/YMXS) |
-| store tables of values for a 68000 program | [DTX](https://github.com/odipar/DTX) |
-| compress data for a 68000 program | [ST4](https://github.com/odipar/ST4) |
-
-Each of the four publishes its tools as executables for Windows, macOS
-and Linux, on x64 and arm64, on its releases page.
-
-## Words used here
-
-| word | definition |
-|---|---|
-| 68000 | the Motorola 68000, the processor of the Atari ST |
-| YM2149 | the sound chip of the Atari ST, with three voices, A, B and C |
-| register | one byte of the settings of the YM2149; fourteen of the sixteen are the sound |
-| MFP | the MC68901: four timers, A to D, on a clock of 2,457,600 a second |
-| tune | a rate in frames a second, and a table of rows; each row sets registers and performs one operation on each timer |
-| frame | one call of the player, at the tune's rate |
-| tick | one interrupt of a timer, at the rate of an effect |
-| YM dump | a YM5 or YM6 file: the sixteen registers of the YM2149, recorded one frame at a time |
-| tracker | a program that produces tunes, such as maxYMiser |
-| SNDH | the Atari ST scene's shared music container |
-| TOS program | a program for TOS, the operating system of the Atari ST |
+This repository is the guide to the projects. **AI wrote most of YMX.**
+See [credits and terms](#license-and-attribution).
 
 ## The four repositories
 
-| repository | what it defines |
+| Task | Start here |
 |---|---|
-| [YMXS](https://github.com/odipar/YMXS) | a tune, and what a player does with one |
-| [YMXR](https://github.com/odipar/YMXR) | one encoding of a tune, and a 68000 player that reads it |
-| [DTX](https://github.com/odipar/DTX) | a table of rows and columns, and 68000 readers of one |
-| [ST4](https://github.com/odipar/ST4) | compression for the 68000 |
-
-```mermaid
-flowchart TD
-    ymxr["YMXR: columns, a tune file, a 68000 player"]
-    other["Another player: a game, a demo, a host"]
-    ymxs["YMXS: a tune, a frame, a tick"]
-    dtx["DTX: a table, and 68000 readers"]
-    st4["ST4: compression for the 68000"]
-    ymxr --> ymxs
-    other --> ymxs
-    ymxr --> dtx
-    dtx --> st4
-```
-
-An arrow points from a layer to what it rests on. Every player rests on
-YMXS for the tune; YMXR rests on DTX as well, for the bytes, and DTX
-rests on ST4 for a packed column.
-
-### YMXS
-
-YMXS defines a tune: a rate in frames a second, and a table of rows
-where each row sets registers and performs one operation on each of the
-four timers. It defines what a frame does with a row, what a tick does
-with a source, the range of every register on the YM2149 and the
-MC68901, and the rules a writer satisfies. JSON and CSV encode the
-structure, so a tracker emits a tune as text.
-
-The layout a player reads is left to that player. YMXR is one such
-layout; a second player defines another, and a tune written once plays
-under both.
-
-### YMXR
-
-YMXR encodes a YMXS tune as DTX tables and defines what each column
-reaches on the two chips. A register is one column. An effect is four:
-the target, the source, the control and the count. A tune file has the
-tables, an index of the sources and the values fixed for a whole tune.
-YMXR also contains the 68000 player, the SNDH core around it and the
-program stub in front of that, each assembled once, so combining a tune
-into an SNDH file or a TOS program is byte appending and patching.
-
-### DTX
-
-DTX defines a table: `R` rows, `C` columns, every value one width of 1,
-2 or 4 bytes, and a row `RR` the table repeats to after the last. Three
-variants lay one table out three ways, and DTX2 packs each column as an
-ST4 data set. DTX defines the 68000 readers and the calls that reach a
-row. The meaning of a column is left to the format built on DTX, which
-is why YMXR defines the columns and DTX defines the bytes.
-
-### ST4
-
-ST4 compresses for the plain 68000: four streams rather than one,
-lengths and offsets counting units of 1, 2 or 4 bytes, and decoders
-small enough to include with a player. It derives from Einar Saukas's
-ZX1 through ST1. A DTX2 column is packed with it, and a format above DTX
-reaches it through DTX.
+| Play a tune or build an ST program | [YMXR tools](https://github.com/odipar/YMXR/blob/main/doc/tools.md) |
+| Write a tracker, converter or player | [YMXS tune data and playback](https://github.com/odipar/YMXS/blob/main/doc/SPEC.md) |
+| Store tables and read rows on a 68000 | [DTX](https://github.com/odipar/DTX) |
+| Compress data for the 68000 | [ST4](https://github.com/odipar/ST4) |
 
 ## How a tune reaches the chips
 
+A YM dump records sound registers one frame at a time. A tracker can
+produce the same tune data directly. YMXS defines that data and how to
+play it. YMXR encodes it in [DTX tables](https://github.com/odipar/YMXR/blob/main/doc/SPEC.md)
+and combines the tables with a Motorola 68000 player.
+
 ```mermaid
 flowchart TD
-    tracker["Tracker or converter"] -->|"JSON or CSV"| tune["A YMXS tune"]
-    dump["YM5 or YM6 register dump"] -->|"ym-to-ymxs"| tune
-    tune -->|"YMXR converter"| file["Tune file: DTX tables"]
-    file -->|"YMXR combiner"| sndh["SNDH file or TOS program"]
-    sndh --> player["The player, on the 68000"]
-    player -->|"frame: the register columns"| ym["YM2149"]
-    player -->|"frame: the effect columns"| mfp["MFP timers"]
-    mfp -->|"tick: one row of a source"| ym
+    dump["YM3, YM5 or YM6 dump"] -->|ym-to-ymxs| tune["YMXS JSON"]
+    tracker["Tracker"] -->|export| tune
+    tune -->|ymxs-to-ymxr| data["Tune data (.ymxr)"]
+    data -->|ymxr-sndh| music["Music with player (.sndh)"]
+    music -->|ymxr-prg| program["TOS program (.prg)"]
 ```
 
-Two clocks run a tune. The host calls the player once a frame, at the
-tune's rate: the player reads one row, writes the effect columns to the
-timers and the register columns to the sound chip. Each timer an effect
-uses raises a tick at the effect's rate: the player reads one row of the
-source connected to that timer and writes it through the target, a
-register of the sound chip. A SID voice, a sync buzzer and a sample are
-each a source on a timer, at rates above the frame rate. Sections 4 and
-5 of [the YMXS specification](https://github.com/odipar/YMXS/blob/main/doc/SPEC.md)
-define both procedures.
+Stop at the file you need. The command above builds the program in one
+pipeline. To edit the tune, save the JSON from `ym-to-ymxs` and check
+your changes with [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
+
+The Atari ST has three voices, A, B and C, on its Yamaha YM2149. Two
+events can change a voice's volume.
+
+- **Frame.** The host calls the player at the tune's rate. The player
+  reads a tune row, applies timer operations, then writes the sound
+  registers set by that row.
+- **Tick.** An MC68901 (MFP) timer interrupts at the effect's rate.
+  The player reads a source row, applies the mapping and writes the
+  target registers. A drum sample can change volume many times between
+  frames.
+
+See the [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
+for a worked example and the development timeline.
 
 ## Building another player
 
-YMXR is the player of this family. A second player reads the same
-tunes, `ymxs-check` reports the same errors in them, and a tracker that
-emits YMXS JSON reaches every player at once.
+Start with a [YMXS example](https://github.com/odipar/YMXS/blob/main/doc/tunes/example.json).
+Use the [conformance kit](https://github.com/odipar/YMXS/tree/main/doc/conformance)
+to compare frame records. Test timer interrupts separately.
 
-A player defines the layout it reads, and YMXS section 8 lists what else
-it settles: the registers of the MC68901 a timer operation writes, the
-timing of a tick within a frame, and how a write of R7 obtains the two
-bits the host owns. YMXR settles each of those, and a second player
-settles them again; the tune is the same under both, and the two differ
-in what a file contains and what a frame costs.
+Choose a storage layout for the host. A player with enough RAM can
+load all the rows before playback. YMXR streams the tune table and
+keeps source rows available for ticks. With DTX3, ST4 compresses the
+changing columns. See the [packing options](https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill)
+for DTX4 and DTX5.
 
-**A player for a game.** YMXR reads one row a frame and writes every
-column that row sets. A game plays sound effects on the same three
-voices, so while an effect runs, the effect reaches that voice and the
-tune reaches the other two. A player for a game selects, voice by voice,
-which of the two reaches the chip, and that selection is outside YMXS at
-version 3: the structure defines one tune reaching the chip (1.2).
-
-Two parts of that are defined already. The host owns the timers outside
-the tune's (1.10), so a tune using two timers leaves two for the
-effects. A sound effect is a source on one of those timers, or a second
-tune in the same structure, written by the same tracker and checked by
-the same tool. The selection is left to define: which voice the tune
-reaches while an effect runs, and what that voice returns to when the
-effect ends.
-
-**A player on a machine with the RAM for a tune.** DTX and ST4 are in
-this family because a tune larger than the RAM has to stream. A player
-with the RAM for the tune skips both: it reads the JSON, or a layout it
-defines, and performs sections 4 and 5. The frame and the tick are the
-same procedures, and a table is a list in memory rather than a packed
-column.
+For a game, specify which voices a sound effect can interrupt and what
+to restore when it ends. Timer ownership and voice selection are
+separate. A free timer can still write a register the music uses.
 
 ## Where the code went
 
-Up to commit `0cab58a` this repository contained the YMX format, its
-specification, the 68000 player, the SNDH core, the packer and the
-combiners in Java, C# and Go, and the emulation rigs. The tags
-`binaries-v0.4.1` to `binaries-v0.10.1` reach the releases built from
-it, and `git log` reaches the sources. Every part is replaced:
+For an old `.ymx` file, use [YMXR 0.3.12](https://github.com/odipar/YMXR/releases/tag/v0.3.12),
+the last release with that reader. For new conversions, start with a
+YM dump or YMXS JSON.
 
-| what was here | where it is now |
+| Former YMX component | Current location |
 |---|---|
-| `doc/SPEC.md`, the format | YMXR, `doc/SPEC.md`, over DTX tables |
-| `doc/BINARIES.md`, the binary layouts | YMXR, `doc/BINARIES.md` |
-| `68k/YMX.S`, the player | YMXR, `68k/YMXR.S` |
-| `68k/ST4*.S`, the stream decoders | DTX, `68k/`, under DTX's reader |
-| `org.ymx.Tune`, the tune a front end produces | YMXS, the structure |
-| `org.ym6`, the YM reader | YMXS, `ym-to-ymxs` |
-| `org.st4`, the compressor | ST4, copied into DTX |
-| `doc/experiments.md`, `doc/performance.md` | YMXR, under the same names |
-| `doc/conformance/`, the kit | YMXR, `doc/conformance/` |
+| Tune structure | [YMXS](https://github.com/odipar/YMXS) |
+| YM reader | [YM import](https://github.com/odipar/YMXS/blob/main/doc/ym.md) |
+| File format | [YMXR specification](https://github.com/odipar/YMXR/blob/main/doc/SPEC.md) |
+| Binary layouts | [YMXR binaries](https://github.com/odipar/YMXR/blob/main/doc/BINARIES.md) |
+| Player | [YMXR assembly](https://github.com/odipar/YMXR/tree/main/68k) |
+| Stream decoders | [DTX readers](https://github.com/odipar/DTX/tree/main/68k) |
+| Compressor | [ST4](https://github.com/odipar/ST4) |
+| Experiments | [YMXR experiments](https://github.com/odipar/YMXR/blob/main/doc/experiments.md) |
+| Playback costs | [YMXR performance](https://github.com/odipar/YMXR/blob/main/doc/performance.md) |
+| Reader tests | [YMXR conformance kit](https://github.com/odipar/YMXR/tree/main/doc/conformance) |
 
-A tune packed by the old tools reaches the new player through YMXR
-0.3.12, the last release that reads a `.ymx` file. Releases after it
-convert a YM dump or a YMXS tune alone.
-
-YMX began as the `.yx6` container from
-[ST4](https://github.com/odipar/ST4), adopted whole and renumbered. ST4
-goes on being developed there.
+The original `.yx6` player came from ST4. See [the old YMX sources](https://github.com/odipar/YMX/tree/0cab58a)
+and release tags `binaries-v0.4.1` through `binaries-v0.10.1` for the
+earlier format, players, converters and emulation rigs.
 
 ## License and attribution
 
-The YMX name and this document are © 2026 Robbert van Dalen. Claude
-(Anthropic's Claude Code) wrote the document, and the format, the
-players and the tools in this repository's history, under Robbert's
-direction.
+YMX and this guide © 2026 Robbert van Dalen. Claude (Anthropic's Claude
+Code) wrote the original guide, format, players and tools under his
+direction. See [LICENSE](LICENSE) for this guide and the project
+history. Each repository publishes the terms for its format.
 
-Each format is licensed where it is defined: YMXS, YMXR, DTX and ST4
-each have a LICENSE. [LICENSE](LICENSE) here covers this document and
-the history behind it.
+Arnaud Carré (Leonard/Oxygene) developed YM and ST-Sound. GwEm created
+maxYMiser. Steven Tattersall's minymiser inspired the player. ST4 derives
+from Einar Saukas's [ZX1](https://github.com/einar-saukas/ZX1) through
+[ST1](https://github.com/odipar/ST1).
 
-The YM5 and YM6 register-dump formats are by Arnaud Carré
-(Leonard/Oxygene). ST4 derives from
-[ZX1](https://github.com/einar-saukas/ZX1) by Einar Saukas through
-[ST1](https://github.com/odipar/ST1). The player was inspired by Steven
-Tattersall's MinYMiser. SNDH is the Atari ST scene's shared music
-container. Grazey's long work put the ST chiptunes in the open and keeps
-them there.
-
-Special thanks to Sandor Drieënhuizen and Wietze Spijkerman for their
-support, proofreading and ideas.
-
-[AGENTS.md](AGENTS.md) is the house style this document follows.
+Thanks to the Atari ST musicians and coders, Grazey for preserving the
+music, and Sandor Drieënhuizen and Wietze Spijkerman for support,
+proofreading and ideas.

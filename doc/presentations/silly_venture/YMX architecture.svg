@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title description">
-<title id="title">YMX architecture</title>
-<desc id="description">RhYMe prepares YMXS data offline. The YMXR tools package it as SNDH or a TOS program. On the Atari ST, the host frame clock and ST4-compressed DTX3 frame rows drive the YMXR frame procedure. The frame procedure writes YM2149 registers and controls the MFP timer. Timer ticks read a DTX1 source row and write target registers through an optional lookup.</desc>
+<title id="title">Export and playback with DTX3</title>
+<desc id="description">RhYMe exports a YMXS tune. YMXR builds an SNDH file or a TOS program. On the Atari ST the player reads DTX3 tune rows on frames and DTX1 source rows on ticks.</desc>
 <rect width="1280" height="720" fill="#101B20"/>
-<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">YMX architecture</text>
+<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">Export and playback with DTX3</text>
 <text x="73" y="147.5" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="24" font-weight="700">Offline</text>
 <text x="159.5" y="198" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="36" font-weight="700">RhYMe</text>
 <rect x="253" y="196.5" width="82.5" height="3" fill="#B9CCC7"/>
@@ -26,13 +26,13 @@
 <text x="556" y="295.5" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Host frame clock</text>
 <rect x="555" y="316" width="2" height="32" fill="#B9CCC7"/>
 <polygon points="556,357 551.8,348 560.2,348" fill="#B9CCC7"/>
-<text x="556" y="394" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">YMXR frame</text>
+<text x="556" y="394" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">Apply tune row</text>
 <rect x="554.5" y="424" width="3" height="17.5" fill="#D1F879"/>
 <polygon points="556,455 549.7,441.5 562.3,441.5" fill="#D1F879"/>
 <text x="556" y="484.5" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="29" font-weight="700">MFP timer</text>
 <rect x="554.5" y="515" width="3" height="15.5" fill="#D1F879"/>
 <polygon points="556,544 549.7,530.5 562.3,530.5" fill="#D1F879"/>
-<text x="556" y="577" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">YMXR tick</text>
+<text x="556" y="577" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">Read source</text>
 <text x="556" y="626.5" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="22" font-weight="400">Optional lookup</text>
 <text x="805" y="368" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Register writes</text>
 <text x="805" y="554" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Target writes</text>
