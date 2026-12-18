@@ -60,7 +60,8 @@ In the [DTX3 example](YMXR%20and%20RhYMe%20architecture.svg), the
 The [tune file][ymxr-format] also contains unpacked DTX1 sources.
 An interrupt can read a source row without unpacking a tune row.
 
-The timeline and counts below cover the period of the talk.
+The talk covers DTX3. For DTX4 and DTX5, which use [MAAT](https://github.com/odipar/MAAT),
+see the [current project guide](../../../README.md#projects).
 
 ## Development timeline
 

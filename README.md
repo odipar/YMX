@@ -14,14 +14,17 @@ save the output as `tune.sndh`.
 This repository is the guide to the projects. **AI wrote most of YMX.**
 See [credits and terms](#license-and-attribution).
 
-## The four repositories
+<a id="the-four-repositories"></a>
+
+## Projects
 
 | Task | Start here |
 |---|---|
 | Play a tune or build an ST program | [YMXR tools](https://github.com/odipar/YMXR/blob/main/doc/tools.md) |
 | Write a tracker, converter or player | [YMXS tune data and playback](https://github.com/odipar/YMXS/blob/main/doc/SPEC.md) |
 | Store tables and read rows on a 68000 | [DTX](https://github.com/odipar/DTX) |
-| Compress data for the 68000 | [ST4](https://github.com/odipar/ST4) |
+| Compress DTX3 columns | [ST4](https://github.com/odipar/ST4) |
+| Compress DTX4 and DTX5 columns | [MAAT](https://github.com/odipar/MAAT) |
 
 ## How a tune reaches the chips
 
@@ -65,9 +68,10 @@ to compare frame records. Test timer interrupts separately.
 
 Choose a storage layout for the host. A player with enough RAM can
 load all the rows before playback. YMXR streams the tune table and
-keeps source rows available for ticks. With DTX3, ST4 compresses the
-changing columns. See the [packing options](https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill)
-for DTX4 and DTX5.
+keeps source rows available for ticks. The [packing options](https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill)
+select how DTX stores changing columns. The default, DTX3, uses ST4.
+DTX4 uses MAAT. DTX5 also uses MAAT and permits nested calls in the
+compressed stream.
 
 For a game, specify which voices a sound effect can interrupt and what
 to restore when it ends. Timer ownership and voice selection are

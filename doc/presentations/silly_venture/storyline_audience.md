@@ -330,7 +330,7 @@ direction. [YMX attribution][credits]
 [ymxs-csv]: https://github.com/odipar/YMXS/blob/aa54377/doc/csv.md
 [drum]: https://github.com/odipar/YMXS/blob/main/doc/tunes/digidrum.json
 [dtx]: https://github.com/odipar/DTX
-[ymx-family]: https://github.com/odipar/YMX#the-four-repositories
+[ymx-family]: https://github.com/odipar/YMX#projects
 [players]: https://github.com/odipar/YMX#building-another-player
 [credits]: https://github.com/odipar/YMX#license-and-attribution
 [timeline]: ymx-storyline.md#development-timeline
