@@ -16,10 +16,11 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
    * ST4    https://github.com/odipar/ST4
    * MAAT   https://github.com/odipar/MAAT
 
-   Acknowledge the projects used in your documentation. DTX3 uses
-   ST4. Its decoder credit includes ZX1 via ST4. DTX4 and DTX5 use
-   MAAT. Credit MAAT for its decoder. The ST4 and MAAT compressors
-   have separate BSD 3-Clause notices in their respective projects.
+   You may implement each format freely. Acknowledge the projects
+   you use in your documentation. For the ST4 decoder (DTX3), credit
+   ZX1 via ST4. For the MAAT decoder (DTX4 and DTX5), credit MAAT.
+   The ST4 and MAAT compressors have separate BSD 3-Clause notices
+   in their respective projects.
 
 3. THE HISTORY. Up to commit 0cab58a this repository contained the YMX
    format, its specification, the 68000 players, the packer and the
@@ -31,14 +32,19 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
    LHA depacker. YMXR, DTX and ST4 contain the successors of those files
    under the same terms.
 
+4. PRESENTATION EXAMPLES. The .ymxr and .sndh files in
+   doc/presentations/silly_venture contain Wicked Polygons by
+   Scavenger / Synergy. The music is outside the permission to quote
+   the documents. YMXR produced the SNDH file.
+
 Attribution
 -----------
 
 * YMX and this document are Copyright (c) 2026 Robbert van Dalen.
   Claude (Anthropic's Claude Code) wrote the original guide, format,
   players and tools under Robbert van Dalen's direction.
-* The ZX1 data compression format and algorithm was designed and
-  implemented by Einar Saukas (Copyright (c) 2021), with thanks to
+* Einar Saukas designed and implemented the ZX1 data compression
+  format and algorithm (Copyright (c) 2021), with thanks to
   introspec/spke. ST4 derives from it through ST1
   (https://github.com/odipar/ST1).
 * MAAT is Copyright (c) 2026 Robbert van Dalen.
@@ -47,5 +53,5 @@ Attribution
   a port of the LZH code of his ST-Sound library, itself based on LZH code
   by Haruhiko Okumura (1991) and Kerwin F. Medina (1996).
 * Steven Tattersall's minymiser inspired the player.
-* SNDH is the Atari ST scene's shared music container; the SNDH files YMXR
-  builds follow revision 2.2 of its file structure.
+* SNDH is the Atari ST scene's shared music container. YMXR writes
+  SNDH files in revision 2.2 of the format (doc/BINARIES.md 3 in YMXR).
