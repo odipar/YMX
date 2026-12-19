@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="752" viewBox="0 0 1280 752" role="img" aria-labelledby="title description">
+<title id="title">What the ST decodes</title>
+<desc id="description">For changing frame columns choose ST4 in DTX3, MAAT without nested calls in DTX4 or MAAT with nesting support in DTX5. The matching decoder refills circular buffers. DTX1 source values need no decompression. Historical DTX2 uses ST4 on all columns.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1280" height="752" rx="0" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="46" y="66" font-size="40" font-weight="700" text-anchor="start" fill="#222723">What does the ST have to decode?</text>
+<path d="M44 94H1236" stroke="#ccd2cc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="154" font-size="31" font-weight="700" text-anchor="start" fill="#222723">Frame rows</text>
+<text x="263" y="154" font-size="26" font-weight="400" text-anchor="start" fill="#505952">Each changing column has a circular buffer. Constants need one value.</text>
+<text x="65" y="226" font-size="24" font-weight="700" text-anchor="start" fill="#505952">Encoder</text>
+<text x="524" y="226" font-size="24" font-weight="700" text-anchor="start" fill="#505952">Format</text>
+<text x="796" y="226" font-size="24" font-weight="700" text-anchor="start" fill="#505952">68000 decoder</text>
+<text x="65" y="287" font-size="28" font-weight="700" text-anchor="start" fill="#222723">ST4</text>
+<text x="185" y="287" font-size="24" font-weight="400" text-anchor="start" fill="#505952">Default</text>
+<path d="M433 278H490m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="250" width="117" height="56" rx="9" fill="#efefea" stroke="none" stroke-width="2"/>
+<text x="566" y="287" font-size="27" font-weight="700" text-anchor="middle" fill="#222723" font-family="Menlo, Consolas, monospace">DTX3</text>
+<path d="M645 278H760m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="287" font-size="28" font-weight="700" text-anchor="start" fill="#222723">ST4</text>
+<text x="65" y="358" font-size="28" font-weight="700" text-anchor="start" fill="#222723">MAAT</text>
+<text x="185" y="358" font-size="24" font-weight="400" text-anchor="start" fill="#505952">No nested calls</text>
+<path d="M433 349H490m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="321" width="117" height="56" rx="9" fill="#efefea" stroke="none" stroke-width="2"/>
+<text x="566" y="358" font-size="27" font-weight="700" text-anchor="middle" fill="#222723" font-family="Menlo, Consolas, monospace">DTX4</text>
+<path d="M645 349H760m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="358" font-size="28" font-weight="700" text-anchor="start" fill="#222723">MAAT</text>
+<text x="65" y="429" font-size="28" font-weight="700" text-anchor="start" fill="#222723">MAAT</text>
+<text x="185" y="429" font-size="24" font-weight="400" text-anchor="start" fill="#505952">Nested calls allowed</text>
+<path d="M433 420H490m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="392" width="117" height="56" rx="9" fill="#efefea" stroke="none" stroke-width="2"/>
+<text x="566" y="429" font-size="27" font-weight="700" text-anchor="middle" fill="#222723" font-family="Menlo, Consolas, monospace">DTX5</text>
+<path d="M645 420H760m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="429" font-size="28" font-weight="700" text-anchor="start" fill="#222723">MAAT with nesting support</text>
+<path d="M44 481H1236" stroke="#ccd2cc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="539" font-size="31" font-weight="700" text-anchor="start" fill="#006049">Source rows</text>
+<text x="263" y="539" font-size="26" font-weight="400" text-anchor="start" fill="#505952">Timer ticks need immediate access to samples and waves.</text>
+<text x="65" y="614" font-size="27" font-weight="700" text-anchor="start" fill="#006049">Uncompressed values</text>
+<path d="M433 605H490m-11 -8l11 8l-11 8" stroke="#006049" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="577" width="117" height="56" rx="9" fill="#def2e8" stroke="none" stroke-width="2"/>
+<text x="566" y="614" font-size="27" font-weight="700" text-anchor="middle" fill="#006049" font-family="Menlo, Consolas, monospace">DTX1</text>
+<path d="M645 605H760m-11 -8l11 8l-11 8" stroke="#006049" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="614" font-size="28" font-weight="700" text-anchor="start" fill="#006049">Read directly</text>
+<path d="M44 664H1236" stroke="#ccd2cc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="47" y="712" font-size="23" font-weight="700" text-anchor="start" fill="#222723">Older files</text>
+<text x="217" y="712" font-size="23" font-weight="400" text-anchor="start" fill="#505952">DTX2 used ST4 for every column. Reconvert the original YM or YMXS.</text>
+</g>
+</svg>

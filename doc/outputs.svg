@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="544" viewBox="0 0 1280 544" role="img" aria-labelledby="title description">
+<title id="title">Choose the output for your player</title>
+<desc id="description">A tracker or YM dump supplies YMXS JSON. Run ymxs-to-ymxr for packed data, ymxs-to-sndh for a host that calls the included player or ymxs-to-prg for a program that runs on an Atari ST.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1280" height="544" rx="0" fill="#fcfbf7" stroke="none" stroke-width="2"/>
+<text x="53" y="66" font-size="40" font-weight="700" text-anchor="start" fill="#222723">Which file should I make?</text>
+<path d="M52 96H1228" stroke="#ccd2cc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="177" width="278" height="250" rx="16" fill="#efefea" stroke="none" stroke-width="2"/>
+<text x="187" y="257" font-size="52" font-weight="700" text-anchor="middle" fill="#006049" font-family="Menlo, Consolas, monospace">{  }</text>
+<text x="187" y="314" font-size="33" font-weight="700" text-anchor="middle" fill="#222723">YMXS JSON</text>
+<text x="187" y="359" font-size="24" font-weight="400" text-anchor="middle" fill="#505952">From a YM dump</text>
+<text x="187" y="391" font-size="24" font-weight="400" text-anchor="middle" fill="#505952">or a tracker</text>
+<path d="M326 302H385V159H428M385 302H428M385 302V445H428" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="168" font-size="25" font-weight="700" text-anchor="start" fill="#505952" font-family="Menlo, Consolas, monospace">ymxs-to-ymxr</text>
+<path d="M650 159H706m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743 124h36l17 17v50h-53z" stroke="#222723" stroke-width="3" fill="#fcfbf7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M779 124v17h17m-42 12h30m-30 12h30m-30 12h20" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="147" font-size="31" font-weight="700" text-anchor="start" fill="#222723">Use a separate player</text>
+<text x="838" y="187" font-size="23" font-weight="400" text-anchor="start" fill="#505952">Packed tune data only</text>
+<text x="769" y="220" font-size="22" font-weight="700" text-anchor="middle" fill="#222723" font-family="Menlo, Consolas, monospace">.ymxr</text>
+<text x="446" y="311" font-size="25" font-weight="700" text-anchor="start" fill="#505952" font-family="Menlo, Consolas, monospace">ymxs-to-sndh</text>
+<path d="M650 302H706m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738" y="271" width="62" height="54" rx="6" fill="#fcfbf7" stroke="#222723" stroke-width="3"/>
+<path d="M748 264v7m0 54v7" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M762 264v7m0 54v7" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M776 264v7m0 54v7" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790 264v7m0 54v7" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M747 303h7v-14h14v14h14v-14h8" stroke="#222723" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="290" font-size="31" font-weight="700" text-anchor="start" fill="#222723">Use an SNDH host</text>
+<text x="838" y="330" font-size="23" font-weight="400" text-anchor="start" fill="#505952">Tune data and a 68000 player</text>
+<text x="769" y="363" font-size="22" font-weight="700" text-anchor="middle" fill="#222723" font-family="Menlo, Consolas, monospace">.sndh</text>
+<text x="446" y="454" font-size="25" font-weight="700" text-anchor="start" fill="#505952" font-family="Menlo, Consolas, monospace">ymxs-to-prg</text>
+<path d="M650 445H706m-11 -8l11 8l-11 8" stroke="#505952" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="734" y="412" width="70" height="50" rx="4" fill="#fcfbf7" stroke="#006049" stroke-width="3"/>
+<path d="M769 463v10m-19 0h38" stroke="#006049" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M763 426l18 11l-18 11Z" stroke="#006049" stroke-width="2" fill="#006049" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="433" font-size="31" font-weight="700" text-anchor="start" fill="#006049">Run on an Atari ST</text>
+<text x="838" y="473" font-size="23" font-weight="400" text-anchor="start" fill="#505952">SNDH file plus a TOS launcher</text>
+<text x="769" y="506" font-size="22" font-weight="700" text-anchor="middle" fill="#006049" font-family="Menlo, Consolas, monospace">.prg</text>
+<circle cx="385" cy="302" r="5" fill="#505952"/>
+</g>
+</svg>

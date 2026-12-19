@@ -32,30 +32,34 @@ for comparisons.
 ## How a tune reaches the chips
 
 Start with a tracker export or run `ym-to-ymxs` on a YM3, YM5 or YM6
-register dump. Edit the JSON and check it with
-[`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
-The example uses RhYMe and the default DTX3 encoder.
+register dump. Both routes produce **YMXS**, an editable description
+of the music. Check the JSON with [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
 
-![From tracker rows to a tune file, SNDH and a TOS program](doc/presentations/silly_venture/YMX%20architecture.svg)
+**YMXR** turns that description into a file for the Atari ST. Choose
+one command below. You can produce a program directly from JSON.
 
-**Which decoder runs on the ST?** The
-[encoder](https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go)
-selects the frame format. The
+![Choose packed data, music with a player or a standalone program](doc/outputs.svg)
+
+### Why does one tune use two table formats?
+
+A **frame** is one call from the host. A frame can start a drum.
+The drum may need several volume changes before the next frame, so
+each **tick** of a hardware timer plays the next sample.
+
+The frame data can be decoded ahead of time. Sample values must be
+available as soon as the timer interrupts.
+
+![Frame rows use a decoder. Timer sources use uncompressed DTX1.](doc/tables.svg)
+
+**Which decoder runs on the ST?** The [encoder](https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go)
+selects the format with `-dtx3` (default), `-dtx4` or `-dtx5`. The
 [binder](https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go)
-pairs the table with its 68000 reader. A ring is a circular buffer for
-decoded values. DTX1 sources stay available between frames.
+includes the matching 68000 reader in the SNDH file.
 
-![DTX1 to DTX5 encoders, 68000 decoders and memory use](doc/presentations/silly_venture/DTX.svg)
-
-**How can volume change between frames?** The host calls the player
-at the tune rate. An MC68901 timer can interrupt several times per
-frame. Both paths write to the same Yamaha YM2149.
-
-![Frame and tick writes to the YM2149](doc/presentations/silly_venture/YMX%20architecture%20-%20playback.svg)
-
-Follow [Timer A across four rows](doc/presentations/silly_venture/YMXR%20and%20RhYMe%20architecture.svg)
-or read the [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
-for the development timeline.
+Follow *Four rows, one square* in [YMXS](https://github.com/odipar/YMXS#reading-and-playback)
+and [YMXR](https://github.com/odipar/YMXR#reading-and-playback).
+The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
+covers the development history.
 
 ## Building another player
 
