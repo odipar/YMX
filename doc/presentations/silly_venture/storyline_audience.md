@@ -1,15 +1,9 @@
 # YMX - streaming chiptunes on the Atari ST
 
-A short talk for Atari ST and chiptune enthusiasts who know the
-basics. Follow a RhYMe song from the tracker to the YM2149.
-The audience should leave knowing how the same tune model connects
-YMXS, YMXR, DTX and ST4.
-
-[Full development timeline][timeline]
+The [slides](main.pptx) follow a RhYMe song from notes to YM2149 writes.
+Figures date from the talk. See the [release timeline][timeline].
 
 ## 1. RhYMe and YMX on the Atari ST
-
-**On screen**
 
 Tracker pattern
 
@@ -29,64 +23,35 @@ Prepared register rows
 
 A blank marks an omitted write.
 
-**Visual**
-
 Place the violet tracker pattern above its green register table.
 Use an arrow between them to mark the offline conversion.
 
 ## 2. YM formats and YMX
 
-**On screen**
+Arnaud Carré (Leonard / Oxygene) developed the [YM formats][ym].
+Public references cover YM2 through YM6. The YM1 release remains
+unverified. The research for the talk found no public source for YM7.
 
-YM1, YM2, YM3, YM4, YM5, YM6, YM7, … YMX
+Show YM1 through YM7, then YMX. X represents any number. Highlight
+the sound registers and effects in one of three YM6 frames.
 
-YM1 (release unverified)
-
-YM2 through YM6 (public references)
-
-YM7 (no public source found)
-
-X stands for any number.
-
-YMX is a family of technologies.
-
-| Technology | Role |
+| Project | Role |
 |---|---|
-| YMXS | Tune abstraction |
-| ST4 | 68000 compression |
-| DTX | Table abstraction |
+| YMXS | Tune data and playback rules |
 | YMXR | Tune file and player |
-
-YM format family by Leonard / Oxygene (Arnaud Carré)
-
-**Visual**
-
-Show YM1 through YM7 before the ellipsis leading to YMX.
-Group YM2 through YM6 and mark the status of YM1 and YM7.
-Below, highlight the sound registers and effects in one of
-three YM6 frames. List the four YMX technologies.
+| DTX | Table layout and reading |
+| ST4 | Compression for the 68000 |
 
 ## 3. Tat's minymiser
 
-**On screen**
+[Steven Tattersall][tat-scene] (Tat / Avena) used LZSA-style
+compression and a 68000 decoder in [minymiser][minymiser].
+Each group of register values has a compressed stream.
 
-A compressed stream for each group of register values
-
-Small rolling buffers during playback
-
-LZSA-style compression with a 68000 decoder
-
-minymiser by Tat / Avena (Steven Tattersall)
-
-**Visual**
-
-Show a short grid of register values. Mark one row as a frame and
-one column as a stream. Beside the column, show the small part of
-the decoded stream that is in the rolling buffer.
+Mark a frame across a grid and a stream down it. Show the decoded
+part of the stream in a small rolling buffer beside the column.
 
 ## 4. Batching column refills
-
-**On screen**
 
 One numbered row per playback frame.
 
@@ -97,16 +62,12 @@ One numbered row per playback frame.
 | 3 | A3 | B3 | C3 | D3 | C | C5, C6, C7, C8 |
 | 4 | A4 | B4 | C4 | D4 | D | D5, D6, D7, D8 |
 
-**Visual**
-
 Use one frame-number column for both actions. Show the four
 current bytes on the left. On the right, use the refill column's
 color for the four bytes it writes. Compare four one-byte decoder
 calls with one four-byte call.
 
 ## 5. Compression for the 68000
-
-**On screen**
 
 | Stage | Role in the project |
 |---|---|
@@ -134,23 +95,14 @@ ST4 streams are bits, literals, byte offsets and word offsets.
 
 ZX0 and ZX1 by Einar Saukas
 
-**Visual**
-
 Show the eight encoded bytes between the encoder and decoder.
 Use color to group the bit bytes, literals and offsets. Place
 ST4's four streams below it, followed by the copy instructions.
 
 ## 6. Frame rows and timer ticks
 
-**On screen**
-
-One frame, enlarged
-
-20 ms at 50 Hz
-
-Wavetable after retune (2.4 kHz)
-
-48 timer ticks per frame
+At 50 Hz a frame lasts 20 ms. After the retune to 2.4 kHz, the
+wavetable advances 48 timer ticks per frame.
 
 Host frames 100 to 160. One line per frame. Labels every 10 frames.
 
@@ -171,8 +123,6 @@ Digidrum · 20 frames
 
 Wavetable · 30 frames
 
-**Visual**
-
 Enlarge frame 140 above the overview and show 48 timer ticks
 between its boundaries. Highlight that interval on the frame
 ruler below. Use a short mark for each frame and a longer,
@@ -183,38 +133,12 @@ continuous wavetable line.
 
 ## 7. YMXS and YMXR
 
-**On screen**
-
-**YMXS**
-
-Tune abstraction with frame rows and timer sources
-
-JSON or CSV
-
-**YMXR**
-
-Atari ST binary format
-
-DTX tables
-
-68000 player
-
-YM2149 playback
-
-**Another YMXS player**
-
-A layout suited to the host
-
-**Visual**
-
-Show one YMXS tune with JSON and CSV as text encodings. Branch
-from the tune to YMXR's Atari ST binary format and its 68000
-player, and to another YMXS player with a layout suited to its
-host.
+Draw a [YMXS tune][ymxs] with [JSON][ymxs-json] and [CSV][ymxs-csv]
+as alternative encodings. Branch to YMXR on the Atari ST and to a
+second player with a different layout. On the ST branch, show DTX
+tables, the 68000 player and the YM2149.
 
 ## 8. YMXR frame table columns
-
-**On screen**
 
 | Columns | Registers | Use |
 |---|---|---|
@@ -235,19 +159,15 @@ host.
 
 30 columns in v7 to v9. v10 adds four mapping columns.
 
-Count and Control show column positions.
+Count and Control are column positions. The other entries are values.
 
 Mapping 0 uses identity. 1 and 2 select lookups.
 
-**Visual**
-
 Use a teal register strip and a table with one row per timer.
-Give each timer column a distinct color. Match the Source index
-and Target index colors to the source and target tables.
+Use a distinct color for each timer column. Match the index colors
+to the source and target tables.
 
 ## 9. Timer sources and targets
-
-**On screen**
 
 | Effect | Source values | Playback | Target |
 |---|---|---|---|
@@ -256,14 +176,10 @@ and Target index colors to the source and target tables.
 | Wavetable | 0, 4, 8, 12, 15, 12, 8, 4 | One cycle on repeat | R8 |
 | Sync buzzer | 0 | One value on repeat | R13 |
 
-**Visual**
-
 Connect the SID square wave, digidrum levels and wavetable cycle
 to R8. On a separate row, connect a single value to R13.
 
 ## 10. Source, mapping and target indices
-
-**On screen**
 
 Timer B example
 
@@ -299,8 +215,6 @@ Fixed target codes
 
 Each tick reads a row, maps its last value and writes the target registers.
 
-**Visual**
-
 Place Mapping 1 between Source 3 and Target 14 above the index
 tables. Show the input row, the lookup and the output values.
 Highlight Source 3 and Target 14 in their tables. Draw a shared
@@ -310,25 +224,16 @@ to target 17. Give the three voice volume targets distinct colors.
 
 ## 11. YMX architecture
 
-**On screen**
-
-RhYMe export and YMXR playback
-
-**Visual**
-
-Group RhYMe export, tune file data and Atari ST playback. Use a
-narrow lane for the export and separate frame and timer tick blocks
-within playback. Trace the DTX3 tune table into the frame block
-and the DTX1 sources into the timer tick block. Both paths end at
-the YM2149.
+Show [export](YMX%20architecture.svg), then
+[playback](YMX%20architecture%20-%20playback.svg). In the
+[combined diagram](YMXR%20and%20RhYMe%20architecture.svg), follow
+a DTX3 row through a frame and a DTX1 row through a tick. Both
+paths write to the YM2149.
 
 ## 12. YM6 and DTX sizes
 
-**On screen**
-
-Wicked Polygons
-
-Synergy Megademo · 3D screen
+*Wicked Polygons* by Scavenger / Synergy, from the 3D screen of
+*Synergy Megademo*.
 
 | Representation | Bytes |
 |---|---:|
@@ -346,15 +251,9 @@ SNDH with player · 123,752 bytes
 | Workspace and other bytes | 17,862 |
 | DTX image | 102,080 |
 
-Packing options `-k1 -m780 -copies`
-
-SNDH option `-link`
+Pack with `-k1 -m780 -copies`. Build the SNDH with `-link`.
 
 Standalone YMXR tune · 101,036 bytes
-
-Music by Scavenger / Synergy
-
-**Visual**
 
 Show the uncompressed YM6 and the DTX image on one scale. Below
 the chart, show the SNDH total with its player and a proportional
@@ -362,8 +261,6 @@ bar the same height as the table header. Show the byte counts in
 the table and the packing options and tune size at the bottom.
 
 ## 13. YMXR frame cost
-
-**On screen**
 
 Average 68000 cycles per frame
 
@@ -376,19 +273,12 @@ Average 68000 cycles per frame
 
 160,000 cycles per frame at 8 MHz and 50 Hz.
 
-**Visual**
-
-Compare four real tunes on one scale. Stack DTX advance, other
-frame work and effect timer interrupts. Label the frame call,
-timer interrupts, total cycles and share of the frame budget.
+Stack DTX advance, other frame work and timer interrupts on one scale for
+all four tunes. Label the call, interrupts, total and budget share.
 
 ## 14. Development timeline
 
-**On screen**
-
-AI-assisted development
-
-Mostly Claude Opus 5 and 5.5
+AI assistance came mainly from Claude Opus 5 and 5.5.
 
 | 2026 | Milestone |
 |---|---|
@@ -409,36 +299,15 @@ GitHub activity as of 8 November 2026
 | YMXS | 110 | 24 |
 | DTX | 143 | 25 |
 
-**Visual**
-
 Place a vector chip icon beside the AI assistance credit. Show
 the milestones above the GitHub table. Use the full timeline
 for individual releases.
 
 ## 15. A RhYMe song on the Atari ST
 
-**On screen**
-
-Imperium
-
-YM remake by iSo
-
-Original by Madeon
-
-RhYMe export
-
-Atari ST playback
-
-`IMPERIUM.PRG`
-
-**Visual**
-
-Open `Imperium.rhs` from the RhYMe demo songs. Show the pattern
-in RhYMe, then export it as an Atari ST Program named
-`IMPERIUM.PRG`. Play a short excerpt on an ST or in Hatari.
-[RhYMe Imperium demo][rhyme-imperium]
-
-**Credit**
+Open [`Imperium.rhs`][rhyme-imperium], iSo's YM remake of Madeon's
+*Imperium*. Show the pattern in RhYMe, export it as `IMPERIUM.PRG`
+and play a short excerpt on the ST or in Hatari.
 
 Claude Code wrote most of the suite under Robbert van Dalen's
 direction. [YMX attribution][credits]
@@ -459,7 +328,7 @@ direction. [YMX attribution][credits]
 [ymxs-csv]: https://github.com/odipar/YMXS/blob/aa54377/doc/csv.md
 [drum]: https://github.com/odipar/YMXS/blob/main/doc/tunes/digidrum.json
 [dtx]: https://github.com/odipar/DTX
-[ymx-family]: https://github.com/odipar/YMX#the-four-repositories
+[ymx-family]: https://github.com/odipar/YMX#projects
 [players]: https://github.com/odipar/YMX#building-another-player
 [credits]: https://github.com/odipar/YMX#license-and-attribution
 [timeline]: ymx-storyline.md#development-timeline
