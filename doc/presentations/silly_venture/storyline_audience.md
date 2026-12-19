@@ -224,14 +224,14 @@ to target 17. Give the three voice volume targets distinct colors.
 
 ## 11. YMX architecture
 
-Show how [export](YMX%20architecture.svg) separates the DTX3 tune table
-from the DTX1 sources. In
-[playback](YMX%20architecture%20-%20playback.svg), follow one frame and
-one tick to the YM2149.
+Trace one frame and one source through [export](YMX%20architecture.svg)
+and [playback](YMX%20architecture%20-%20playback.svg). Use the
+[decoder comparison](DTX.svg) to explain why DTX1 sources stay
+uncompressed when the frame table uses DTX3, DTX4 or DTX5.
 
 In the [four-row example](YMXR%20and%20RhYMe%20architecture.svg), trace
-R8. Timer A alternates 13 and 0. Row 1 changes the count, row 2 leaves the
-timer running and row 3 stops it and writes 12.
+R8. Timer A alternates 13 and 0. Row 1 changes the count, row 2 leaves
+the timer running and row 3 stops it before writing 12.
 
 ## 12. YM6 and DTX sizes
 

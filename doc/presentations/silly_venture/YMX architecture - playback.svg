@@ -1,68 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
 <title id="title">Frames and timer ticks</title>
-<desc id="description">An SNDH file or PRG built from a RhYMe export contains the player and tables. Frames update active effects. Independent MFP interrupts apply the active mapping and advance the source. Both paths write to the YM2149.</desc>
-<defs>
-<marker id="ad1f879" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d1f879"/></marker>
-<marker id="a82dedc" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#82dedc"/></marker>
-<marker id="ad6b7ff" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d6b7ff"/></marker>
-<marker id="ac1d4d0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#c1d4d0"/></marker>
-</defs>
-<rect x="0" y="0" width="1280" height="720" rx="0" fill="#101b20"/>
-<text x="54" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Atari ST   /   YMXR   ·   02   PLAYBACK</text>
-<text x="54" y="110" font-family="Arial, sans-serif" font-weight="700" font-size="49" fill="#f5f3eb" text-anchor="start">One sound chip, two clocks</text>
-<path d="M54 137H1226" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="54" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f5f3eb" text-anchor="start">RhYMe</text>
-<path d="M173 176H241" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="267" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f5f3eb" text-anchor="start">YMXS tune</text>
-<path d="M428 176H496" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="519" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f5f3eb" text-anchor="start">YMXR tools</text>
-<path d="M700 176H768" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="793" y="184" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f5f3eb" text-anchor="start">SNDH or PRG with player</text>
-<rect x="54" y="223" width="268" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
-<text x="76" y="262" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">Frame</text>
-<text x="76" y="299" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Host call at the</text>
-<text x="76" y="329" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">tune rate</text>
-<rect x="356" y="223" width="268" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
-<text x="378" y="262" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">Tune row</text>
-<text x="378" y="299" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Read columns</text>
-<text x="378" y="329" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">from DTX3 / ST4.</text>
-<rect x="658" y="223" width="268" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
-<text x="680" y="262" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">Effect update</text>
-<text x="680" y="299" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Apply operations</text>
-<text x="680" y="329" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">in order, 0 to 3.</text>
-<rect x="960" y="223" width="268" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
-<text x="982" y="262" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">YM2149</text>
-<text x="982" y="299" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Write registers</text>
-<text x="982" y="329" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">set by the row.</text>
-<path d="M325 288h28" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
-<path d="M627 288h28" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
-<path d="M929 288h28" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
-<rect x="54" y="463" width="268" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
-<text x="76" y="502" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">Tick</text>
-<text x="76" y="539" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">MFP interrupt at</text>
-<text x="76" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">the effect rate</text>
-<rect x="356" y="463" width="268" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
-<text x="378" y="502" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">Source row</text>
-<text x="378" y="539" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Read DTX1 at the</text>
-<text x="378" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">current place.</text>
-<rect x="658" y="463" width="268" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
-<text x="680" y="502" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">Mapping</text>
-<text x="680" y="539" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Use identity or look</text>
-<text x="680" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">up the last value.</text>
-<rect x="960" y="463" width="268" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
-<text x="982" y="502" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">YM2149</text>
-<text x="982" y="539" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Write the target</text>
-<text x="982" y="569" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">registers.</text>
-<path d="M325 528h28" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
-<path d="M627 528h28" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
-<path d="M929 528h28" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
-<path d="M792 355V381" stroke="#d6b7ff" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad6b7ff)"/>
-<rect x="355" y="384" width="572" height="54" rx="10" fill="#292836" stroke="#d6b7ff" stroke-width="2"/>
-<text x="641" y="419" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#d6b7ff" text-anchor="middle">Active source, target, mapping and cut</text>
-<path d="M490 439V460" stroke="#d6b7ff" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad6b7ff)"/>
-<path d="M792 439V460" stroke="#d6b7ff" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad6b7ff)"/>
-<text x="54" y="635" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">At frame end</text>
-<text x="261" y="635" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Process claim list entries, then advance, repeat or end the tune.</text>
-<text x="54" y="678" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#82dedc" text-anchor="start">After tick write</text>
-<text x="261" y="678" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Advance the source. At the cut end, start a pending effect, repeat or stop.</text>
+<desc id="description">Each lane runs independently. A frame can install a timer handler. A tick uses the effect active at that interrupt and advances its source. Both events can write to the same YM2149.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6f7f4" stroke="none" stroke-width="2"/>
+<text x="44" y="69" font-size="43" font-weight="700" text-anchor="start" fill="#112945">Two clocks write to one sound chip</text>
+<text x="1236" y="65" font-size="21" font-weight="700" text-anchor="end" fill="#415773">02    /    PLAYBACK</text>
+<path d="M44 96H1236" stroke="#c5d0da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="126" width="1192" height="195" rx="12" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<rect x="67" y="147" width="155" height="40" rx="7" fill="#134dc1" stroke="none" stroke-width="2"/>
+<text x="144.5" y="175" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">FRAME</text>
+<text x="247" y="175" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">Host call</text>
+<text x="68" y="226" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Read the current tune row.</text>
+<text x="68" y="264" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Apply effects 0 to 3 in order.</text>
+<path d="M418 228H480m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="508" y="178" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">Update the timer</text>
+<text x="508" y="226" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Set up the active effect.</text>
+<text x="508" y="264" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Set the timer rate as needed.</text>
+<path d="M858 228H916m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="938" y="151" width="272" height="145" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="965" y="197" font-size="27" font-weight="700" text-anchor="start" fill="#112945">YM2149</text>
+<text x="965" y="239" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Write the registers</text>
+<text x="965" y="270" font-size="24" font-weight="400" text-anchor="start" fill="#112945">set by the row.</text>
+<path d="M660 294V349m-8 -11l8 11l8 -11" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 408V433m-8 -11l8 11l8 -11" stroke="#a0390e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="355" width="1192" height="49" rx="7" fill="#102b46" stroke="none" stroke-width="2"/>
+<text x="68" y="388" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">Active effect</text>
+<text x="326" y="388" font-size="24" font-weight="400" text-anchor="start" fill="#ffffff">Source, place, target, mapping and cut</text>
+<text x="1199" y="388" font-size="22" font-weight="700" text-anchor="end" fill="#ffffff">One per timer</text>
+<rect x="44" y="437" width="1192" height="188" rx="12" fill="#ffead8" stroke="none" stroke-width="2"/>
+<rect x="67" y="460" width="155" height="40" rx="7" fill="#a0390e" stroke="none" stroke-width="2"/>
+<text x="144.5" y="488" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">TICK</text>
+<text x="247" y="488" font-size="28" font-weight="700" text-anchor="start" fill="#a0390e">MFP interrupt</text>
+<text x="68" y="536" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Run the timer handler.</text>
+<text x="68" y="574" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Use the current source row.</text>
+<path d="M418 537H480m-11 -8l11 8l-11 8" stroke="#a0390e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="508" y="488" font-size="28" font-weight="700" text-anchor="start" fill="#a0390e">Map the last value</text>
+<text x="508" y="536" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Keep it for identity or use</text>
+<text x="508" y="574" font-size="24" font-weight="400" text-anchor="start" fill="#112945">it as a lookup key.</text>
+<path d="M858 537H916m-11 -8l11 8l-11 8" stroke="#a0390e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="938" y="459" width="272" height="145" rx="12" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="965" y="505" font-size="27" font-weight="700" text-anchor="start" fill="#112945">YM2149</text>
+<text x="965" y="547" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Write the target</text>
+<text x="965" y="578" font-size="24" font-weight="400" text-anchor="start" fill="#112945">registers.</text>
+<text x="44" y="667" font-size="22" font-weight="700" text-anchor="start" fill="#134dc1">Frame end</text>
+<text x="223" y="667" font-size="22" font-weight="400" text-anchor="start" fill="#112945">Process claim list entries, then advance, repeat or end.</text>
+<text x="44" y="701" font-size="22" font-weight="700" text-anchor="start" fill="#a0390e">Tick end</text>
+<text x="223" y="701" font-size="22" font-weight="400" text-anchor="start" fill="#112945">Advance the source. At the cut end, apply a pending start, repeat or stop.</text>
+</g>
 </svg>

@@ -53,16 +53,16 @@ each frame without interrupting pitch.
 [YMXS][ymxs] defines the rows and playback rules. [YMXR][ymxr] encodes
 the tune for the 68000 and packages it as SNDH or a TOS program.
 
-During [export](YMX%20architecture.svg), YMXR stores uncompressed DTX1
-sources alongside the DTX3 tune table in the [tune file][ymxr-format].
-During [playback](YMX%20architecture%20-%20playback.svg), the [DTX][dtx]
-reader unpacks [ST4][st4] streams as the tune advances. Each interrupt can
-read a source row directly. In the [four-row
-example](YMXR%20and%20RhYMe%20architecture.svg), Timer A sets the volume
-of voice A between frames.
+During [export](YMX%20architecture.svg), YMXR packs the tune rows with
+[ST4][st4] in DTX3. The [tune file][ymxr-format] also contains DTX1
+source tables. During [playback](YMX%20architecture%20-%20playback.svg)
+the [DTX][dtx] reader refills the frame buffers. Timer interrupts use
+the uncompressed sources. Follow [Timer A](YMXR%20and%20RhYMe%20architecture.svg)
+as it changes voice A's volume between frames.
 
-The talk covers DTX3. For DTX4 and DTX5, which use [MAAT](https://github.com/odipar/MAAT),
-see the [current project guide](../../../README.md#projects).
+The talk uses DTX3. The [decoder comparison](DTX.svg) also covers
+historical DTX2 and the [MAAT](https://github.com/odipar/MAAT) options,
+DTX4 and DTX5. See the [current project guide](../../../README.md#projects).
 
 ## Development timeline
 

@@ -1,55 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
-<title id="title">From RhYMe to the YM2149</title>
-<desc id="description">The RhYMe export path and the YMXS example Four rows, one square. The host starts Timer A, changes its count and stops it. While running, each tick copies a DTX1 value to R8 through the identity mapping. A remap could select a lookup table.</desc>
-<defs>
-<marker id="ad1f879" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d1f879"/></marker>
-<marker id="a82dedc" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#82dedc"/></marker>
-<marker id="ad6b7ff" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d6b7ff"/></marker>
-<marker id="ac1d4d0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#c1d4d0"/></marker>
-</defs>
-<rect x="0" y="0" width="1280" height="720" rx="0" fill="#101b20"/>
-<text x="54" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">RhYMe   /   YMXR   ·   03   WORKED EXAMPLE</text>
-<text x="54" y="110" font-family="Arial, sans-serif" font-weight="700" font-size="49" fill="#f5f3eb" text-anchor="start">How Timer A changes voice A</text>
-<path d="M54 137H1226" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="54" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">RhYMe export</text>
-<path d="M250 173H305" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="326" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">YMXS tune</text>
-<path d="M484 173H539" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="560" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">YMXR tools</text>
-<path d="M733 173H788" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
-<text x="809" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">SNDH or PRG on the Atari ST</text>
-<rect x="54" y="214" width="561" height="380" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
-<rect x="669" y="214" width="557" height="380" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
-<text x="80" y="256" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#d1f879" text-anchor="start">Frame   /   Host call at 50 Hz</text>
-<text x="80" y="293" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">DTX3 tune table, ST4 compression</text>
-<text x="696" y="256" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#82dedc" text-anchor="start">Tick   /   MFP interrupt</text>
-<text x="696" y="293" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">DTX1 source, two rows repeating</text>
-<path d="M80 314H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="80" y="348" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 0</text>
-<text x="169" y="348" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Start Timer A on R8, count 60.</text>
-<path d="M80 371H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="80" y="405" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 1</text>
-<text x="169" y="405" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Set count to 61 without a restart.</text>
-<path d="M80 428H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="80" y="462" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 2</text>
-<text x="169" y="462" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Leave Timer A running.</text>
-<path d="M80 485H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
-<text x="80" y="519" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 3</text>
-<text x="169" y="519" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Stop Timer A. Write 12 to R8.</text>
-<text x="80" y="574" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Repeat from row 0. Prescaler 50.</text>
-<text x="739" y="340" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Read source row</text>
-<text x="739" y="372" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">Alternate 13 and 0, starting at 13.</text>
-<rect x="695" y="322" width="18" height="18" rx="9" fill="#82dedc"/>
-<path d="M704 348v48" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
-<text x="739" y="427" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Apply active mapping</text>
-<text x="739" y="459" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">Identity preserves each value.</text>
-<rect x="695" y="409" width="18" height="18" rx="9" fill="#82dedc"/>
-<path d="M704 435v48" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
-<text x="739" y="514" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Write to the YM2149</text>
-<text x="739" y="546" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">R8 sets the volume of voice A.</text>
-<rect x="695" y="496" width="18" height="18" rx="9" fill="#82dedc"/>
-<path d="M618 340H666" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
-<text x="54" y="643" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#d6b7ff" text-anchor="start">Optional lookup</text>
-<text x="266" y="643" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">A frame can remap the last value through a table without restarting the source.</text>
-<text x="54" y="686" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#c1d4d0" text-anchor="start">Example data   /   Four rows, one square    ·    YMXS doc/tunes/example.csv</text>
+<title id="title">Four rows, one square</title>
+<desc id="description">The start on row 0 sets Timer A to count 60. Row 1 changes the count to 61. Row 2 leaves the timer running. Each tick alternates the volume between 13 and 0. Row 3 stops Timer A and sets R8 to 12.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6f7f4" stroke="none" stroke-width="2"/>
+<text x="44" y="69" font-size="43" font-weight="700" text-anchor="start" fill="#112945">Four rows, one square</text>
+<text x="1236" y="65" font-size="21" font-weight="700" text-anchor="end" fill="#415773">03    /    TIMER A</text>
+<path d="M44 96H1236" stroke="#c5d0da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="144" font-size="27" font-weight="700" text-anchor="start" fill="#134dc1">Frames</text>
+<text x="182" y="144" font-size="25" font-weight="400" text-anchor="start" fill="#112945">The host plays one DTX3 row per call at 50 Hz. The prescaler divides by 50.</text>
+<rect x="44" y="174" width="281" height="163" rx="12" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="64" y="211" font-size="21" font-weight="700" text-anchor="start" fill="#134dc1">ROW 0</text>
+<text x="64" y="250" font-size="27" font-weight="700" text-anchor="start" fill="#112945">Start Timer A</text>
+<text x="64" y="287" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Source 1 to R8</text>
+<text x="64" y="317" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Count 60</text>
+<path d="M328 255H344m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="174" width="281" height="163" rx="12" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="367" y="211" font-size="21" font-weight="700" text-anchor="start" fill="#134dc1">ROW 1</text>
+<text x="367" y="250" font-size="27" font-weight="700" text-anchor="start" fill="#112945">Change rate</text>
+<text x="367" y="287" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Count 61</text>
+<text x="367" y="317" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Keep the place</text>
+<path d="M631 255H647m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="650" y="174" width="281" height="163" rx="12" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="670" y="211" font-size="21" font-weight="700" text-anchor="start" fill="#134dc1">ROW 2</text>
+<text x="670" y="250" font-size="27" font-weight="700" text-anchor="start" fill="#112945">Keep running</text>
+<text x="670" y="287" font-size="23" font-weight="400" text-anchor="start" fill="#112945">No timer change</text>
+<text x="670" y="317" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Ticks continue</text>
+<path d="M934 255H950m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="953" y="174" width="281" height="163" rx="12" fill="#d8f4ea" stroke="none" stroke-width="2"/>
+<text x="973" y="211" font-size="21" font-weight="700" text-anchor="start" fill="#00665c">ROW 3</text>
+<text x="973" y="250" font-size="27" font-weight="700" text-anchor="start" fill="#112945">Stop Timer A</text>
+<text x="973" y="287" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Write 12 to R8</text>
+<text x="973" y="317" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Repeat from row 0</text>
+<path d="M64 349v15H909v-15" stroke="#a0390e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="486" y="398" font-size="23" font-weight="700" text-anchor="middle" fill="#a0390e">Timer A runs from start to stop</text>
+<path d="M44 423H1236" stroke="#c5d0da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="468" font-size="27" font-weight="700" text-anchor="start" fill="#a0390e">Ticks</text>
+<text x="182" y="468" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Source 1 repeats two DTX1 values. Identity mapping preserves both levels.</text>
+<text x="46" y="540" font-size="26" font-weight="700" text-anchor="start" fill="#112945">Voice A</text>
+<text x="46" y="575" font-size="23" font-weight="400" text-anchor="start" fill="#415773">Volume R8</text>
+<text x="336" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">13</text>
+<path d="M282 553h118v61" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="454" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">0</text>
+<path d="M400 614h118v-61" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="572" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">13</text>
+<path d="M518 553h118v61" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">0</text>
+<path d="M636 614h118v-61" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="808" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">13</text>
+<path d="M754 553h118v61" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="926" y="526" font-size="25" font-weight="700" text-anchor="middle" fill="#a0390e">0</text>
+<path d="M872 614h118" stroke="#a0390e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1030" y="539" font-size="23" font-weight="400" text-anchor="start" fill="#415773">Then repeat</text>
+<path d="M1032 578H1208m-11 -8l11 8l-11 8" stroke="#a0390e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 647H1236" stroke="#c5d0da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="689" font-size="24" font-weight="400" text-anchor="start" fill="#112945">Tick spacing is schematic. On row 3 the frame writes R8 after stopping Timer A.</text>
+</g>
 </svg>

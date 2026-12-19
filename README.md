@@ -31,46 +31,31 @@ for comparisons.
 
 ## How a tune reaches the chips
 
-A YM dump records sound registers per frame. YMXR packs the tune in
-DTX tables and adds a Motorola 68000 player.
-
-```mermaid
-flowchart TD
-    dump["YM3, YM5 or YM6 dump"] -->|ym-to-ymxs| tune
-    tracker["Tracker"] -->|export| tune["YMXS JSON"]
-    tune -->|ymxs-to-ymxr| file["Tune file · .ymxr"]
-    file --> frames["Frame rows<br/>DTX3, DTX4 or DTX5"]
-    file --> ticks["Timer sources<br/>DTX1 rows"]
-    frames --> bind["ymxr-sndh"]
-    ticks --> bind
-    player["68000 player"] --> bind
-    bind --> music["Music and player · .sndh"]
-    music -->|ymxr-prg| program["TOS program · .prg"]
-```
-
-**Where can I edit the music?** Save the JSON from `ym-to-ymxs`, edit it
-and run
+Start with a tracker export or run `ym-to-ymxs` on a YM3, YM5 or YM6
+register dump. Edit the JSON and check it with
 [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
+The example uses RhYMe and the default DTX3 encoder.
 
-**How can a drum change volume between frames?** A timer can trigger
-several ticks per frame. Either event can change the volume of a Yamaha
-YM2149 voice (A, B or C).
+![From tracker rows to a tune file, SNDH and a TOS program](doc/presentations/silly_venture/YMX%20architecture.svg)
 
-- **Frame.** The host calls the player at the tune's frame rate. The
-  player reads a tune row, applies the timer operations and writes the
-  listed registers.
-- **Tick.** The MC68901 (MFP) timer interrupts at the effect rate. The
-  player reads a source row, applies the mapping and writes the target
-  registers.
+**Which decoder runs on the ST?** The
+[encoder](https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go)
+selects the frame format. The
+[binder](https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go)
+pairs the table with its 68000 reader. A ring is a circular buffer for
+decoded values. DTX1 sources stay available between frames.
 
-Follow the
-[export](doc/presentations/silly_venture/YMX%20architecture.svg)
-and
-[playback](doc/presentations/silly_venture/YMX%20architecture%20-%20playback.svg)
-diagrams, then trace [Timer A across four
-rows](doc/presentations/silly_venture/YMXR%20and%20RhYMe%20architecture.svg).
-The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
-includes the development timeline.
+![DTX1 to DTX5 encoders, 68000 decoders and memory use](doc/presentations/silly_venture/DTX.svg)
+
+**How can volume change between frames?** The host calls the player
+at the tune rate. An MC68901 timer can interrupt several times per
+frame. Both paths write to the same Yamaha YM2149.
+
+![Frame and tick writes to the YM2149](doc/presentations/silly_venture/YMX%20architecture%20-%20playback.svg)
+
+Follow [Timer A across four rows](doc/presentations/silly_venture/YMXR%20and%20RhYMe%20architecture.svg)
+or read the [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
+for the development timeline.
 
 ## Building another player
 
