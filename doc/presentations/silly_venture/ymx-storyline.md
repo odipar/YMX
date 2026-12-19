@@ -30,25 +30,22 @@ as words or longwords. [YMX][history] began with ST4's `.yx6` player.
 
 ## A row per frame, a row per tick
 
-A **frame** reads a tune row. The player applies timer operations
-before writing the sound registers set in the row. The tune sets the
-frame rate. Each effect uses a prescaler and count to divide the MFP
-clock down to its tick rate.
+A **frame** applies a tune row's timer operations, then writes the listed
+registers. The tune sets the frame rate.
 
-A **tick** reads a source row. The mapping passes values through or
-looks them up. The target selects the YM2149 registers to write.
+Each effect divides the MFP clock by a prescaler and count. Each **tick**
+reads one source row, applies identity or a lookup and writes the target
+YM2149 registers.
 
-In the [digidrum example][drum], a SID effect alternates a volume
-level and zero on voice A. The frame that stops the SID starts the
-drum on the same volume register. Each tick now writes one sample
-level. The drum plays once.
+In the [digidrum example][drum], SID alternates voice A's volume between a
+level and zero. One frame stops SID and starts the drum on the same
+register. Each tick writes one sample level until the drum ends.
 
 ## Instrument data
 
-For vibrato with an arpeggio and a fade, export three columns per
-source row. The first two encode the low and high parts of the tone
-period. The last sets the volume. A frame can select a new
-[volume lookup][fade] while the pitch sequence continues.
+Vibrato, arpeggio and fade need three source columns. Two set the tone
+period (low and high), one sets volume. Change the [volume lookup][fade]
+each frame without interrupting pitch.
 
 ## How the four projects fit
 

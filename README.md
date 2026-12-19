@@ -11,8 +11,7 @@ Run `TUNE.PRG` on an Atari ST or in Hatari. Press SPACE or ESC to stop.
 For an SNDH music file, use `ymxs-to-sndh` in place of `ymxs-to-prg` and
 save the output as `tune.sndh`.
 
-This repository is the guide to the projects. **AI wrote most of YMX.**
-See [credits and terms](#license-and-attribution).
+**AI wrote most of YMX.** See [credits and terms](#license-and-attribution).
 
 <a id="the-four-repositories"></a>
 
@@ -28,10 +27,10 @@ See [credits and terms](#license-and-attribution).
 
 ## How a tune reaches the chips
 
-A YM dump records sound registers one frame at a time. A tracker can
-produce the same tune data directly. YMXS defines that data and how to
-play it. YMXR encodes it in [DTX tables](https://github.com/odipar/YMXR/blob/main/doc/SPEC.md)
-and combines the tables with a Motorola 68000 player.
+A YM dump records sound registers per frame. A tracker can export YMXS
+directly. YMXR packs the tune in [DTX
+tables](https://github.com/odipar/YMXR/blob/main/doc/SPEC.md) and adds a
+Motorola 68000 player.
 
 ```mermaid
 flowchart TD
@@ -42,20 +41,19 @@ flowchart TD
     music -->|ymxr-prg| program["TOS program (.prg)"]
 ```
 
-Stop at the file you need. The command above builds the program in one
-pipeline. To edit the tune, save the JSON from `ym-to-ymxs` and check
-your changes with [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
+**Where can I edit the music?** Save the JSON from `ym-to-ymxs`, edit it
+and run
+[`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
 
-The Atari ST has three voices, A, B and C, on its Yamaha YM2149. Two
-events can change a voice's volume.
+**How can a drum change volume between frames?** A timer can trigger
+several ticks per frame. Two events can change the volume of a Yamaha
+YM2149 voice (A, B or C).
 
-- **Frame.** The host calls the player at the tune's rate. The player
-  reads a tune row, applies timer operations, then writes the sound
-  registers set by that row.
-- **Tick.** An MC68901 (MFP) timer interrupts at the effect's rate.
-  The player reads a source row, applies the mapping and writes the
-  target registers. A drum sample can change volume many times between
-  frames.
+- **Frame.** At the tune rate the host calls the player. It reads a tune
+  row, applies timer operations and writes the listed registers.
+- **Tick.** At each MC68901 (MFP) timer interrupt, the player reads a
+  source row, applies the mapping and writes the target registers. The
+  timer runs at the effect rate.
 
 See the [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
 for a worked example and the development timeline.
@@ -66,16 +64,16 @@ Start with a [YMXS example](https://github.com/odipar/YMXS/blob/main/doc/tunes/e
 Use the [conformance kit](https://github.com/odipar/YMXS/tree/main/doc/conformance)
 to compare frame records. Test timer interrupts separately.
 
-Choose a storage layout for the host. A player with enough RAM can
-load all the rows before playback. YMXR streams the tune table and
-keeps source rows available for ticks. The [packing options](https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill)
-select how DTX stores changing columns. The default, DTX3, uses ST4.
-DTX4 uses MAAT. DTX5 also uses MAAT and permits nested calls in the
-compressed stream.
+**Must the whole tune fit in RAM?** You can preload all rows or stream the
+table as YMXR does. Keep source rows available for ticks. The
+[packing options][packing] select DTX3 (default, ST4), DTX4 (MAAT) or
+DTX5 (MAAT with nested calls).
 
-For a game, specify which voices a sound effect can interrupt and what
-to restore when it ends. Timer ownership and voice selection are
-separate. A free timer can still write a register the music uses.
+**Can a game use a spare timer for sound effects?** Yes. Also choose which
+voices it may interrupt and what to restore. A free timer can still write
+a register the music uses.
+
+[packing]: https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill
 
 ## Where the code went
 

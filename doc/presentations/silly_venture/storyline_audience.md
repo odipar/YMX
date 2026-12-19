@@ -1,8 +1,7 @@
 # YMX - streaming chiptunes on the Atari ST
 
-Follow a RhYMe song from tracker notes to YM2149 writes. These
-[slides](main.pptx) use the formats and figures from the talk.
-See the [development timeline][timeline] for the release history.
+The [slides](main.pptx) follow a RhYMe song from notes to YM2149 writes.
+Figures date from the talk. See the [release timeline][timeline].
 
 ## 1. RhYMe and YMX on the Atari ST
 
@@ -274,9 +273,8 @@ Average 68000 cycles per frame
 
 160,000 cycles per frame at 8 MHz and 50 Hz.
 
-Compare four real tunes on one scale. Stack DTX advance, other
-frame work and effect timer interrupts. Label the frame call,
-timer interrupts, total cycles and share of the frame budget.
+Stack DTX advance, other frame work and timer interrupts on one scale for
+all four tunes. Label the call, interrupts, total and budget share.
 
 ## 14. Development timeline
 
