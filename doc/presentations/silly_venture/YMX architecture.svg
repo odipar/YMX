@@ -1,47 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
 <title id="title">Export and playback with DTX3</title>
-<desc id="description">RhYMe exports a YMXS tune. YMXR builds an SNDH file or a TOS program. On the Atari ST the player reads DTX3 tune rows on frames and DTX1 source rows on ticks.</desc>
-<rect width="1280" height="720" fill="#101B20"/>
-<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">Export and playback with DTX3</text>
-<text x="73" y="147.5" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="24" font-weight="700">Offline</text>
-<text x="159.5" y="198" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="36" font-weight="700">RhYMe</text>
-<rect x="253" y="196.5" width="82.5" height="3" fill="#B9CCC7"/>
-<polygon points="349,198 335.5,204.3 335.5,191.7" fill="#B9CCC7"/>
-<text x="445.5" y="198" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="36" font-weight="700">YMXS</text>
-<rect x="539" y="196.5" width="83.5" height="3" fill="#B9CCC7"/>
-<polygon points="636,198 622.5,204.3 622.5,191.7" fill="#B9CCC7"/>
-<text x="755.5" y="198" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="36" font-weight="700">YMXR tools</text>
-<rect x="872" y="196.5" width="75.5" height="3" fill="#B9CCC7"/>
-<polygon points="961,198 947.5,204.3 947.5,191.7" fill="#B9CCC7"/>
-<text x="1086.5" y="198" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="36" font-weight="700">SNDH / PRG</text>
-<rect x="74" y="259" width="1131" height="2" fill="#56716E"/>
-<text x="74" y="302.5" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="24" font-weight="700">On the Atari ST</text>
-<text x="74" y="393.5" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="30" font-weight="700">DTX3 frame rows</text>
-<text x="75" y="431" text-anchor="start" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">ST4 compression</text>
-<text x="74" y="578" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="30" font-weight="700">DTX1 source rows</text>
-<rect x="345" y="392.5" width="72.5" height="3" fill="#B9CCC7"/>
-<polygon points="431,394 417.5,400.3 417.5,387.7" fill="#B9CCC7"/>
-<rect x="345" y="575.5" width="72.5" height="3" fill="#B9CCC7"/>
-<polygon points="431,577 417.5,583.3 417.5,570.7" fill="#B9CCC7"/>
-<text x="556" y="295.5" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Host frame clock</text>
-<rect x="555" y="316" width="2" height="32" fill="#B9CCC7"/>
-<polygon points="556,357 551.8,348 560.2,348" fill="#B9CCC7"/>
-<text x="556" y="394" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">Apply tune row</text>
-<rect x="554.5" y="424" width="3" height="17.5" fill="#D1F879"/>
-<polygon points="556,455 549.7,441.5 562.3,441.5" fill="#D1F879"/>
-<text x="556" y="484.5" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="29" font-weight="700">MFP timer</text>
-<rect x="554.5" y="515" width="3" height="15.5" fill="#D1F879"/>
-<polygon points="556,544 549.7,530.5 562.3,530.5" fill="#D1F879"/>
-<text x="556" y="577" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="31" font-weight="700">Read source</text>
-<text x="556" y="626.5" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="22" font-weight="400">Optional lookup</text>
-<text x="805" y="368" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Register writes</text>
-<text x="805" y="554" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="21" font-weight="400">Target writes</text>
-<rect x="690" y="392.5" width="239" height="3" fill="#D1F879"/>
-<rect x="927.5" y="394" width="3" height="183" fill="#D1F879"/>
-<rect x="690" y="575.5" width="239" height="3" fill="#D1F879"/>
-<circle cx="929" cy="486" r="5" fill="#D1F879"/>
-<rect x="929" y="484.5" width="43.5" height="3" fill="#D1F879"/>
-<polygon points="986,486 972.5,492.3 972.5,479.7" fill="#D1F879"/>
-<text x="1100.5" y="485.5" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Courier New" font-size="43" font-weight="700">YM2149</text>
-<text x="1100.5" y="531" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="22" font-weight="400">Sound chip</text>
+<desc id="description">RhYMe exports YMXS. YMXR packs frame columns into DTX3, stores source rows in DTX1 and binds the data to a 68000 player. A TOS program adds a stub to the SNDH file.</desc>
+<defs>
+<marker id="ad1f879" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d1f879"/></marker>
+<marker id="a82dedc" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#82dedc"/></marker>
+<marker id="ad6b7ff" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d6b7ff"/></marker>
+<marker id="ac1d4d0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#c1d4d0"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#101b20"/>
+<text x="54" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">RhYMe   /   YMXR   ·   01   EXPORT</text>
+<text x="54" y="110" font-family="Arial, sans-serif" font-weight="700" font-size="49" fill="#f5f3eb" text-anchor="start">From tracker rows to an ST program</text>
+<path d="M54 137H1226" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<rect x="54" y="166" width="268" height="102" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="76" y="205" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#c1d4d0" text-anchor="start">RhYMe</text>
+<text x="76" y="242" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Tracker project</text>
+<rect x="356" y="166" width="268" height="102" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="378" y="205" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#c1d4d0" text-anchor="start">YMXS</text>
+<text x="378" y="242" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">JSON export</text>
+<rect x="658" y="166" width="268" height="102" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="680" y="205" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">YMXR tools</text>
+<text x="680" y="242" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Encode and bind</text>
+<rect x="960" y="166" width="268" height="102" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="982" y="205" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">SNDH or PRG</text>
+<text x="982" y="242" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Player included</text>
+<path d="M325 217h28" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<path d="M627 217h28" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<path d="M929 217h28" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<text x="54" y="324" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#f5f3eb" text-anchor="start">YMXS data</text>
+<text x="450" y="324" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#f5f3eb" text-anchor="start">DTX3 example</text>
+<text x="854" y="324" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#f5f3eb" text-anchor="start">Atari ST playback</text>
+<rect x="54" y="349" width="350" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
+<text x="76" y="388" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">Frame rows</text>
+<text x="76" y="425" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Register values and</text>
+<text x="76" y="455" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">timer operations</text>
+<rect x="450" y="349" width="358" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
+<text x="472" y="388" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">DTX3 tune table</text>
+<text x="472" y="425" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">ST4 compresses live</text>
+<text x="472" y="455" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">columns for streaming.</text>
+<rect x="854" y="349" width="372" height="130" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
+<text x="876" y="388" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#d1f879" text-anchor="start">Host call</text>
+<text x="876" y="425" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Read a row, update timers</text>
+<text x="876" y="455" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">and write listed registers.</text>
+<path d="M408 414H446" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
+<path d="M812 414H850" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
+<rect x="54" y="507" width="350" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="76" y="546" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">Effect sources</text>
+<text x="76" y="583" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Rows of values for a</text>
+<text x="76" y="613" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">timer to read at each tick</text>
+<rect x="450" y="507" width="358" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="472" y="546" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">DTX1 source tables</text>
+<text x="472" y="583" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Store rows uncompressed</text>
+<text x="472" y="613" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">for direct access.</text>
+<rect x="854" y="507" width="372" height="130" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="876" y="546" font-family="Arial, sans-serif" font-weight="700" font-size="27" fill="#82dedc" text-anchor="start">MFP interrupt</text>
+<text x="876" y="583" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Read a row, apply mapping</text>
+<text x="876" y="613" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">and write target registers.</text>
+<path d="M408 572H446" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
+<path d="M812 572H850" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
+<text x="54" y="686" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#c1d4d0" text-anchor="start">SNDH combines tune data and a 68000 player. A PRG adds the TOS program stub.</text>
 </svg>

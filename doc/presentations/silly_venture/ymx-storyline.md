@@ -33,9 +33,10 @@ as words or longwords. [YMX][history] began with ST4's `.yx6` player.
 A **frame** applies a tune row's timer operations, then writes the listed
 registers. The tune sets the frame rate.
 
-Each effect divides the MFP clock by a prescaler and count. Each **tick**
-reads one source row, applies identity or a lookup and writes the target
-YM2149 registers.
+The tick rate is the MFP clock rate divided by the prescaler and then by
+the count. At each **tick**, the player reads one source row, applies
+either the identity mapping or a lookup, and writes the target YM2149
+registers.
 
 In the [digidrum example][drum], SID alternates voice A's volume between a
 level and zero. One frame stops SID and starts the drum on the same
@@ -52,10 +53,13 @@ each frame without interrupting pitch.
 [YMXS][ymxs] defines the rows and playback rules. [YMXR][ymxr] encodes
 the tune for the 68000 and packages it as SNDH or a TOS program.
 
-In the [DTX3 example](YMXR%20and%20RhYMe%20architecture.svg), the
-[DTX][dtx] reader unpacks [ST4][st4] streams as the tune advances.
-The [tune file][ymxr-format] also contains unpacked DTX1 sources.
-An interrupt can read a source row without unpacking a tune row.
+During [export](YMX%20architecture.svg), YMXR stores uncompressed DTX1
+sources alongside the DTX3 tune table in the [tune file][ymxr-format].
+During [playback](YMX%20architecture%20-%20playback.svg), the [DTX][dtx]
+reader unpacks [ST4][st4] streams as the tune advances. Each interrupt can
+read a source row directly. In the [four-row
+example](YMXR%20and%20RhYMe%20architecture.svg), Timer A sets the volume
+of voice A between frames.
 
 The talk covers DTX3. For DTX4 and DTX5, which use [MAAT](https://github.com/odipar/MAAT),
 see the [current project guide](../../../README.md#projects).

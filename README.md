@@ -36,11 +36,16 @@ DTX tables and adds a Motorola 68000 player.
 
 ```mermaid
 flowchart TD
-    dump["YM3, YM5 or YM6 dump"] -->|ym-to-ymxs| tune["YMXS JSON"]
-    tracker["Tracker"] -->|export| tune
-    tune -->|ymxs-to-ymxr| data["Tune data (.ymxr)"]
-    data -->|ymxr-sndh| music["Music with player (.sndh)"]
-    music -->|ymxr-prg| program["TOS program (.prg)"]
+    dump["YM3, YM5 or YM6 dump"] -->|ym-to-ymxs| tune
+    tracker["Tracker"] -->|export| tune["YMXS JSON"]
+    tune -->|ymxs-to-ymxr| file["Tune file · .ymxr"]
+    file --> frames["Frame rows<br/>DTX3, DTX4 or DTX5"]
+    file --> ticks["Timer sources<br/>DTX1 rows"]
+    frames --> bind["ymxr-sndh"]
+    ticks --> bind
+    player["68000 player"] --> bind
+    bind --> music["Music and player · .sndh"]
+    music -->|ymxr-prg| program["TOS program · .prg"]
 ```
 
 **Where can I edit the music?** Save the JSON from `ym-to-ymxs`, edit it
@@ -48,17 +53,24 @@ and run
 [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
 
 **How can a drum change volume between frames?** A timer can trigger
-several ticks per frame. Frames and ticks can both change the volume
-of a Yamaha YM2149 voice (A, B or C).
+several ticks per frame. Either event can change the volume of a Yamaha
+YM2149 voice (A, B or C).
 
-- **Frame.** At the tune rate the host calls the player. It reads a tune
-  row, applies timer operations and writes the listed registers.
-- **Tick.** At each MC68901 (MFP) timer interrupt, the player reads a
-  source row, applies the mapping and writes the target registers. The
-  timer runs at the effect rate.
+- **Frame.** The host calls the player at the tune's frame rate. The
+  player reads a tune row, applies the timer operations and writes the
+  listed registers.
+- **Tick.** The MC68901 (MFP) timer interrupts at the effect rate. The
+  player reads a source row, applies the mapping and writes the target
+  registers.
 
-See the [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
-for a worked example and the development timeline.
+Follow the
+[export](doc/presentations/silly_venture/YMX%20architecture.svg)
+and
+[playback](doc/presentations/silly_venture/YMX%20architecture%20-%20playback.svg)
+diagrams, then trace [Timer A across four
+rows](doc/presentations/silly_venture/YMXR%20and%20RhYMe%20architecture.svg).
+The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
+includes the development timeline.
 
 ## Building another player
 

@@ -1,72 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
 <title id="title">From RhYMe to the YM2149</title>
-<desc id="description">A DTX3 example. The host calls the player once per frame. Each frame applies timer operations before register writes. An MFP interrupt reads a DTX1 row, maps its last value and writes the target registers.</desc>
-<rect width="1280" height="720" fill="#101B20"/>
-<text x="72" y="86" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="55" font-weight="700">From RhYMe to the YM2149</text>
-<rect x="72" y="149" width="150" height="504" fill="#1C302D" stroke="#425B56" stroke-width="1.5"><title>RhYMe export group</title></rect>
-<rect x="250" y="149" width="191" height="504" fill="#243735" stroke="#425B56" stroke-width="1.5"><title>Tune file data group</title></rect>
-<rect x="469" y="149" width="739" height="504" fill="#17272B" stroke="#425B56" stroke-width="1.5"><title>Atari ST playback group</title></rect>
-<rect x="488" y="208" width="666" height="236" fill="#203330" stroke="#3A524C" stroke-width="1.5"><title>Frame playback group</title></rect>
-<rect x="488" y="481" width="513" height="146" fill="#232F38" stroke="#3F505C" stroke-width="1.5"><title>Timer tick group</title></rect>
-<rect x="1046" y="523" width="124" height="56" fill="#203330" stroke="#78935D" stroke-width="1.5"><title>YM2149 sound chip</title></rect>
-<text x="147" y="176" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="21" font-weight="700">RhYMe export</text>
-<text x="265" y="176" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="22" font-weight="700">Tune file data</text>
-<text x="488" y="176" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="22" font-weight="700">Atari ST playback</text>
-<text x="502" y="229" text-anchor="start" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="20" font-weight="700">Frame</text>
-<text x="502" y="502" text-anchor="start" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="19" font-weight="700">Timer tick</text>
-<text x="147" y="242" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="22" font-weight="700">RhYMe</text>
-<rect x="146" y="267" width="2" height="32" fill="#B9CCC7"/>
-<polygon points="147,308 142.8,299 151.2,299" fill="#B9CCC7"/>
-<text x="147" y="333" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="22" font-weight="700">YMXS tune</text>
-<rect x="146" y="358" width="2" height="32" fill="#B9CCC7"/>
-<polygon points="147,399 142.8,390 151.2,390" fill="#B9CCC7"/>
-<text x="147" y="424" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="22" font-weight="700">YMXR tools</text>
-<rect x="146" y="449" width="2" height="32" fill="#B9CCC7"/>
-<polygon points="147,490 142.8,481 151.2,481" fill="#B9CCC7"/>
-<text x="147" y="515" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="22" font-weight="700">SNDH / PRG</text>
-<rect x="222" y="513.75" width="16.75" height="2.5" fill="#D1F879"/>
-<polygon points="250,515 238.75,520.25 238.75,509.75" fill="#D1F879"/>
-<text x="265" y="305" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="21" font-weight="700">DTX3 tune table</text>
-<text x="265" y="338.5" text-anchor="start" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="18" font-weight="400">ST4 compression</text>
-<text x="265" y="551" text-anchor="start" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="21" font-weight="700">DTX1 sources</text>
-<text x="602" y="250" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="20" font-weight="400">Host frame clock</text>
-<rect x="601" y="266" width="2" height="10" fill="#B9CCC7"/>
-<polygon points="602,285 597.8,276 606.2,276" fill="#B9CCC7"/>
-<text x="602" y="305" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="25" font-weight="700">Apply tune row</text>
-<rect x="441" y="304" width="52" height="2" fill="#B9CCC7"/>
-<polygon points="502,305 493,309.2 493,300.8" fill="#B9CCC7"/>
-<text x="729" y="282.5" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="19" font-weight="400">Register writes</text>
-<rect x="703" y="303.75" width="483" height="2.5" fill="#D1F879"/>
-<rect x="1184.75" y="305" width="2.5" height="246" fill="#D1F879"/>
-<rect x="1181.25" y="549.75" width="4.75" height="2.5" fill="#D1F879"/>
-<polygon points="1170,551 1181.25,545.75 1181.25,556.25" fill="#D1F879"/>
-<rect x="601" y="327" width="2" height="38" fill="#D1F879"/>
-<polygon points="602,374 597.8,365 606.2,365" fill="#D1F879"/>
-<text x="615" y="351" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="18" font-weight="400">Timer control</text>
-<text x="602" y="396" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="24" font-weight="700">MFP timers</text>
-<rect x="601" y="417" width="2" height="104" fill="#D1F879"/>
-<polygon points="602,530 597.8,521 606.2,521" fill="#D1F879"/>
-<text x="615" y="460.5" text-anchor="start" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="18" font-weight="400">Interrupt</text>
-<rect x="703" y="326" width="136" height="2" fill="#CFB9EF"/>
-<rect x="838" y="327" width="2" height="38" fill="#CFB9EF"/>
-<polygon points="839,374 834.8,365 843.2,365" fill="#CFB9EF"/>
-<text x="851" y="351" text-anchor="start" dominant-baseline="central" fill="#CFB9EF" font-family="Arial" font-size="18" font-weight="400">Start / remap</text>
-<text x="839" y="396" text-anchor="middle" dominant-baseline="central" fill="#CFB9EF" font-family="Arial" font-size="23" font-weight="700">Active mapping</text>
-<text x="1062.5" y="396" text-anchor="middle" dominant-baseline="central" fill="#CFB9EF" font-family="Arial" font-size="20" font-weight="400">Lookup tables</text>
-<text x="1062.5" y="424.5" text-anchor="middle" dominant-baseline="central" fill="#B9CCC7" font-family="Arial" font-size="17" font-weight="400">Optional</text>
-<rect x="945" y="395" width="39" height="2" fill="#CFB9EF"/>
-<polygon points="936,396 945,391.8 945,400.2" fill="#CFB9EF"/>
-<rect x="838" y="417" width="2" height="104" fill="#CFB9EF"/>
-<polygon points="839,530 834.8,521 843.2,521" fill="#CFB9EF"/>
-<text x="602" y="551" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="24" font-weight="700">Read source row</text>
-<rect x="441" y="550" width="52" height="2" fill="#B9CCC7"/>
-<polygon points="502,551 493,555.2 493,546.8" fill="#B9CCC7"/>
-<rect x="703" y="550" width="35" height="2" fill="#B9CCC7"/>
-<polygon points="747,551 738,555.2 738,546.8" fill="#B9CCC7"/>
-<text x="839" y="551" text-anchor="middle" dominant-baseline="central" fill="#F5F3EB" font-family="Arial" font-size="23" font-weight="700">Map last value</text>
-<text x="839" y="588.5" text-anchor="middle" dominant-baseline="central" fill="#CFB9EF" font-family="Arial" font-size="18" font-weight="400">Identity or lookup</text>
-<text x="983" y="529.5" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Arial" font-size="18" font-weight="400">Target writes</text>
-<rect x="931" y="549.75" width="103.75" height="2.5" fill="#D1F879"/>
-<polygon points="1046,551 1034.75,556.25 1034.75,545.75" fill="#D1F879"/>
-<text x="1108" y="551" text-anchor="middle" dominant-baseline="central" fill="#D1F879" font-family="Courier New" font-size="28" font-weight="700">YM2149</text>
+<desc id="description">The RhYMe export path and the YMXS example Four rows, one square. The host starts Timer A, changes its count and stops it. While running, each tick copies a DTX1 value to R8 through the identity mapping. A remap could select a lookup table.</desc>
+<defs>
+<marker id="ad1f879" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d1f879"/></marker>
+<marker id="a82dedc" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#82dedc"/></marker>
+<marker id="ad6b7ff" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#d6b7ff"/></marker>
+<marker id="ac1d4d0" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L12 6L0 11Z" fill="#c1d4d0"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#101b20"/>
+<text x="54" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">RhYMe   /   YMXR   ·   03   WORKED EXAMPLE</text>
+<text x="54" y="110" font-family="Arial, sans-serif" font-weight="700" font-size="49" fill="#f5f3eb" text-anchor="start">How Timer A changes voice A</text>
+<path d="M54 137H1226" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="54" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">RhYMe export</text>
+<path d="M250 173H305" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<text x="326" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">YMXS tune</text>
+<path d="M484 173H539" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<text x="560" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">YMXR tools</text>
+<path d="M733 173H788" stroke="#c1d4d0" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ac1d4d0)"/>
+<text x="809" y="181" font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#f5f3eb" text-anchor="start">SNDH or PRG on the Atari ST</text>
+<rect x="54" y="214" width="561" height="380" rx="12" fill="#1d322d" stroke="#45605f" stroke-width="2"/>
+<rect x="669" y="214" width="557" height="380" rx="12" fill="#19292f" stroke="#45605f" stroke-width="2"/>
+<text x="80" y="256" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#d1f879" text-anchor="start">Frame   /   Host call at 50 Hz</text>
+<text x="80" y="293" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">DTX3 tune table, ST4 compression</text>
+<text x="696" y="256" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#82dedc" text-anchor="start">Tick   /   MFP interrupt</text>
+<text x="696" y="293" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">DTX1 source, two rows repeating</text>
+<path d="M80 314H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="80" y="348" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 0</text>
+<text x="169" y="348" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Start Timer A on R8, count 60.</text>
+<path d="M80 371H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="80" y="405" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 1</text>
+<text x="169" y="405" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Set count to 61 without a restart.</text>
+<path d="M80 428H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="80" y="462" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 2</text>
+<text x="169" y="462" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Leave Timer A running.</text>
+<path d="M80 485H589" stroke="#45605f" stroke-width="3" stroke-linejoin="round" fill="none"/>
+<text x="80" y="519" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#d1f879" text-anchor="start">Row 3</text>
+<text x="169" y="519" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#f5f3eb" text-anchor="start">Stop Timer A. Write 12 to R8.</text>
+<text x="80" y="574" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">Repeat from row 0. Prescaler 50.</text>
+<text x="739" y="340" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Read source row</text>
+<text x="739" y="372" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">Alternate 13 and 0, starting at 13.</text>
+<rect x="695" y="322" width="18" height="18" rx="9" fill="#82dedc"/>
+<path d="M704 348v48" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
+<text x="739" y="427" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Apply active mapping</text>
+<text x="739" y="459" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">Identity preserves each value.</text>
+<rect x="695" y="409" width="18" height="18" rx="9" fill="#82dedc"/>
+<path d="M704 435v48" stroke="#82dedc" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#a82dedc)"/>
+<text x="739" y="514" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#82dedc" text-anchor="start">Write to the YM2149</text>
+<text x="739" y="546" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#f5f3eb" text-anchor="start">R8 sets the volume of voice A.</text>
+<rect x="695" y="496" width="18" height="18" rx="9" fill="#82dedc"/>
+<path d="M618 340H666" stroke="#d1f879" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#ad1f879)"/>
+<text x="54" y="643" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#d6b7ff" text-anchor="start">Optional lookup</text>
+<text x="266" y="643" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#c1d4d0" text-anchor="start">A frame can remap the last value through a table without restarting the source.</text>
+<text x="54" y="686" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#c1d4d0" text-anchor="start">Example data   /   Four rows, one square    ·    YMXS doc/tunes/example.csv</text>
 </svg>

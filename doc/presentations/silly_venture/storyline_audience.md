@@ -224,11 +224,14 @@ to target 17. Give the three voice volume targets distinct colors.
 
 ## 11. YMX architecture
 
-Show [export](YMX%20architecture.svg), then
-[playback](YMX%20architecture%20-%20playback.svg). In the
-[combined diagram](YMXR%20and%20RhYMe%20architecture.svg), follow
-a DTX3 row through a frame and a DTX1 row through a tick. Both
-paths write to the YM2149.
+Show how [export](YMX%20architecture.svg) separates the DTX3 tune table
+from the DTX1 sources. In
+[playback](YMX%20architecture%20-%20playback.svg), follow one frame and
+one tick to the YM2149.
+
+In the [four-row example](YMXR%20and%20RhYMe%20architecture.svg), trace
+R8. Timer A alternates 13 and 0. Row 1 changes the count, row 2 leaves the
+timer running and row 3 stops it and writes 12.
 
 ## 12. YM6 and DTX sizes
 
@@ -255,10 +258,10 @@ Pack with `-k1 -m780 -copies`. Build the SNDH with `-link`.
 
 Standalone YMXR tune · 101,036 bytes
 
-Show the uncompressed YM6 and the DTX image on one scale. Below
-the chart, show the SNDH total with its player and a proportional
-bar the same height as the table header. Show the byte counts in
-the table and the packing options and tune size at the bottom.
+Compare the uncompressed YM6 and DTX image on the same scale. Below the
+chart, show the SNDH total and a bar split by component size. Match the
+bar height to the table header. Put byte counts in the table and the
+packing options and standalone tune size below it.
 
 ## 13. YMXR frame cost
 
