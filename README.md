@@ -35,26 +35,38 @@ Start with a tracker export or run `ym-to-ymxs` on a YM3, YM5 or YM6
 register dump. Both routes produce **YMXS**, an editable description
 of the music. Check the JSON with [`ymxs-check`](https://github.com/odipar/YMXS/blob/main/doc/tools.md).
 
-**YMXR** turns that description into a file for the Atari ST. Choose
-one command below. You can produce a program directly from JSON.
+Choose a YMXR command by output. Each reads the same YMXS JSON.
 
-![Choose packed data, music with a player or a standalone program](doc/outputs.svg)
+| To use the tune with | Command | File contents |
+|---|---|---|
+| A separate player | `ymxs-to-ymxr < tune.json > tune.ymxr` | Packed tune data |
+| An SNDH host | `ymxs-to-sndh < tune.json > tune.sndh` | Tune data and a 68000 player |
+| TOS on the Atari ST | `ymxs-to-prg < tune.json > TUNE.PRG` | SNDH file and launcher |
 
 ### Why does one tune use two table formats?
 
-A **frame** is one call from the host. A frame can start a drum.
-The drum may need several volume changes before the next frame, so
-each **tick** of a hardware timer plays the next sample.
+The host calls the player once per **frame**. A frame can start a
+drum. Each timer **tick** plays the next sample, so the volume can
+change several times between frames.
 
-The frame data can be decoded ahead of time. Sample values must be
-available as soon as the timer interrupts.
+- **Source tables (DTX1).** For immediate access on a tick, the
+  handler reads uncompressed samples directly.
+- **Frame table.** The player decodes rows ahead of time. Each
+  changing column uses a circular buffer. A constant column needs
+  one value.
 
-![Frame rows use a decoder. Timer sources use uncompressed DTX1.](doc/tables.svg)
+The [encoder](https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go)
+packs the frame table. The [binder](https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go)
+includes the matching 68000 decoder in the SNDH file.
 
-**Which decoder runs on the ST?** The [encoder](https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go)
-selects the format with `-dtx3` (default), `-dtx4` or `-dtx5`. The
-[binder](https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go)
-includes the matching 68000 reader in the SNDH file.
+| Option | Format | Encoder | 68000 decoder |
+|---|---|---|---|
+| `-dtx3` (default) | DTX3 | ST4 | ST4 |
+| `-dtx4` | DTX4 | MAAT | MAAT without nested calls |
+| `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
+
+Older DTX2 files used ST4 for every column. Reconvert the original
+YM dump or YMXS tune.
 
 Follow *Four rows, one square* in [YMXS](https://github.com/odipar/YMXS#reading-and-playback)
 and [YMXR](https://github.com/odipar/YMXR#reading-and-playback).
