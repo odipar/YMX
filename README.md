@@ -1,11 +1,11 @@
 # YMX - Atari ST chiptunes
 
-Write a title theme in the **RhYMe** tracker and hear it on an
-Atari ST before you've built the title screen. YMX turns your
-export into a standalone program for the ST or Hatari.
+The **RhYMe** tracker is the main source of YMXS tunes. YMXR
+packages your RhYMe export with a player for the Atari ST.
 
-Use the same player in your game or demo. It unpacks the music
-as it plays to save memory.
+Write a title theme and hear it on the ST or in Hatari before
+you've built the title screen. Use the same player in your game
+or demo. It unpacks the music as it plays to save memory.
 
 <a id="play-a-tune"></a>
 <a id="the-four-repositories"></a>
@@ -15,8 +15,8 @@ as it plays to save memory.
 
 ## Where to start
 
-[Download YMXR](https://github.com/odipar/YMXR/releases) for Windows,
-macOS or Linux. It includes the YMXS tools.
+[Download YMXR](https://github.com/odipar/YMXR/releases) with the
+YMXS tools for Windows, macOS or Linux.
 
 - [Try a RhYMe song and its YMXS export][song].
 - [Edit the loop][edit] or [combine several tunes][set].
