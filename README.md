@@ -1,11 +1,11 @@
 # YMX - Atari ST chiptunes
 
-The **RhYMe** tracker is the main source of YMXS tunes. YMXR
-packages your RhYMe export with a player for the Atari ST.
+Write a title theme in the **RhYMe** tracker and hear it on an
+Atari ST or in Hatari before you've built the title screen.
 
-Write a title theme and hear it on the ST or in Hatari before
-you've built the title screen. Use the same player in your game
-or demo. It unpacks the music as it plays to save memory.
+Export the music as **YMXS**. **YMXR** turns that file into a
+playable ST program. [Reuse the player in your game or demo][game]
+to save memory by unpacking the music as it plays.
 
 <a id="play-a-tune"></a>
 <a id="the-four-repositories"></a>
@@ -15,20 +15,17 @@ or demo. It unpacks the music as it plays to save memory.
 
 ## Where to start
 
-[Download YMXR](https://github.com/odipar/YMXR/releases) with the
-YMXS tools for Windows, macOS or Linux.
+[Play Steen's *Hydrophobic Sealant*][play] using the supplied
+RhYMe export. Then [make a looping copy][edit] and
+[switch between both versions on the ST][set].
 
-- [Try Steen's *Hydrophobic Sealant*][song], exported from RhYMe.
-- [Edit the loop][edit] or [combine several tunes][set].
-- [Add music to your game or demo][game].
+You can also [import YM5 or YM6 files][import].
 
-You can also [import YM5 and YM6 files][play].
-
-[song]: https://github.com/odipar/YMXS/blob/169ecf25bd47723e8a71c43fca53dba1dbe9f81b/doc/tunes/hydrophobic.ymxs
-[edit]: https://github.com/odipar/YMXS#change-where-the-music-loops
-[set]: https://github.com/odipar/YMXR#converting-and-playing
-[game]: https://github.com/odipar/YMXR#music-in-a-game-or-demo
-[play]: https://github.com/odipar/YMXR#getting-started
+[play]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#getting-started
+[edit]: https://github.com/odipar/YMXS/blob/0d067ef0681442f0ae1309ab9fc1e43a4779046e/README.md#change-where-the-music-loops
+[set]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#compare-two-versions
+[game]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#music-in-a-game-or-demo
+[import]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/doc/tools.md#6-ym-to-ymxs
 
 **AI wrote most of YMX.** See [credits and terms](#license-and-attribution).
 
