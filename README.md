@@ -81,13 +81,19 @@ a register the music uses.
 
 ## Older files and releases
 
-For an old `.ymx` file, use [YMXR 0.3.12](https://github.com/odipar/YMXR/releases/tag/v0.3.12),
-the last release with that reader. For new conversions, start with a
-YM dump or YMXS JSON.
+Check file versions in [YMXS releases][s] and [YMXR releases][r].
+For old `.ymx` files, use [YMXR 0.3.12][old], the last reader. For new
+conversions, start from a YM dump or YMXS JSON.
 
-The original `.yx6` player came from ST4. See [the old YMX sources](https://github.com/odipar/YMX/tree/0cab58a)
-and release tags `binaries-v0.4.1` through `binaries-v0.10.1` for the
-earlier format, players, converters and emulation rigs.
+The original `.yx6` player came from ST4. See the [YMX sources][src],
+[release notes][notes] and tags `binaries-v0.4.1` to `binaries-v0.10.1`
+for the earlier format, players, converters and emulation rigs.
+
+[s]: https://github.com/odipar/YMXS/blob/main/doc/RELEASES.md
+[r]: https://github.com/odipar/YMXR/blob/main/doc/RELEASES.md
+[old]: https://github.com/odipar/YMXR/releases/tag/v0.3.12
+[src]: https://github.com/odipar/YMX/tree/0cab58a
+[notes]: https://github.com/odipar/YMX/blob/0cab58a3f726bbf0da8c859578dc2b761946ffc2/doc/RELEASES.md
 
 ## License and attribution
 
