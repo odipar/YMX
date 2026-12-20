@@ -18,13 +18,13 @@ or demo. It unpacks the music as it plays to save memory.
 [Download YMXR](https://github.com/odipar/YMXR/releases) with the
 YMXS tools for Windows, macOS or Linux.
 
-- [Try a RhYMe song and its YMXS export][song].
+- [Try Steen's *Hydrophobic Sealant*][song], exported from RhYMe.
 - [Edit the loop][edit] or [combine several tunes][set].
 - [Add music to your game or demo][game].
 
 You can also [import YM5 and YM6 files][play].
 
-[song]: https://github.com/odipar/YMXR/tree/f272b650fad43e99e2ea9ca96c9794a440f4d11c/ym/square-sync
+[song]: https://github.com/odipar/YMXS/blob/169ecf25bd47723e8a71c43fca53dba1dbe9f81b/doc/tunes/hydrophobic.ymxs
 [edit]: https://github.com/odipar/YMXS#change-where-the-music-loops
 [set]: https://github.com/odipar/YMXR#converting-and-playing
 [game]: https://github.com/odipar/YMXR#music-in-a-game-or-demo
