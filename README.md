@@ -1,12 +1,11 @@
 # YMX - Atari ST chiptunes
 
-Play your favourite Atari ST game music without loading the game.
-Starting with a `.ym` file, YMX builds a standalone program that
-plays the tune through the ST's sound chip.
+Write a title theme in the **RhYMe** tracker and hear it on an
+Atari ST before you've built the title screen. YMX turns your
+export into a standalone program for the ST or Hatari.
 
-You can edit the tune even if you no longer have the original
-tracker files. If you're making a game or demo, you can use the
-included player instead of writing one.
+Use the same player in your game or demo. It unpacks the music
+as it plays to save memory.
 
 <a id="play-a-tune"></a>
 <a id="the-four-repositories"></a>
@@ -17,16 +16,19 @@ included player instead of writing one.
 ## Where to start
 
 [Download YMXR](https://github.com/odipar/YMXR/releases) for Windows,
-macOS or Linux. It includes the player and the YMXS editing tools.
+macOS or Linux. It includes the YMXS tools.
 
-- [Try a sample tune][play] on the ST or in the Hatari emulator.
-- [Set the loop in a spreadsheet][edit] so the intro plays only once.
-- [Combine tunes into one program][set] or [add music to a game][game].
+- [Try a RhYMe song and its YMXS export][song].
+- [Edit the loop][edit] or [combine several tunes][set].
+- [Add music to your game or demo][game].
 
-[play]: https://github.com/odipar/YMXR#getting-started
+You can also [import YM5 and YM6 files][play].
+
+[song]: https://github.com/odipar/YMXR/tree/f272b650fad43e99e2ea9ca96c9794a440f4d11c/ym/square-sync
 [edit]: https://github.com/odipar/YMXS#change-where-the-music-loops
 [set]: https://github.com/odipar/YMXR#converting-and-playing
 [game]: https://github.com/odipar/YMXR#music-in-a-game-or-demo
+[play]: https://github.com/odipar/YMXR#getting-started
 
 **AI wrote most of YMX.** See [credits and terms](#license-and-attribution).
 
@@ -50,9 +52,8 @@ the matching decoder in the SNDH file.
 | `-dtx4` | DTX4 | [MAAT](https://github.com/odipar/MAAT) | MAAT without nested calls |
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
 
-Older DTX2 files used ST4 for every column. Reconvert the original
-YM dump or YMXS tune. See [experiments][experiments] and
-[playback costs][costs] for comparisons.
+DTX2 used ST4 for every column. Reconvert the YMXS tune or YM dump.
+See [experiments][experiments] and [playback costs][costs].
 
 </details>
 
@@ -79,7 +80,6 @@ voices a game may interrupt and what to restore.
 [packing]: https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill
 
 <a id="where-the-code-went"></a>
-
 <a id="older-files-and-releases"></a>
 
 <details>
