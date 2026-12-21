@@ -21,11 +21,11 @@ RhYMe export. Then [make a looping copy][edit] and
 
 You can also [import YM5 or YM6 files][import].
 
-[play]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#getting-started
-[edit]: https://github.com/odipar/YMXS/blob/0d067ef0681442f0ae1309ab9fc1e43a4779046e/README.md#change-where-the-music-loops
-[set]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#compare-two-versions
-[game]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/README.md#music-in-a-game-or-demo
-[import]: https://github.com/odipar/YMXR/blob/ab348de4babedf956ac052483114e0fc1ffa8b9d/doc/tools.md#6-ym-to-ymxs
+[play]: https://github.com/odipar/YMXR#play-a-tune
+[edit]: https://github.com/odipar/YMXS#edit-loop
+[set]: https://github.com/odipar/YMXR#converting-and-playing
+[game]: https://github.com/odipar/YMXR#game-player
+[import]: https://github.com/odipar/YMXR/blob/main/doc/tools.md#ym-import
 
 **AI wrote most of YMX.** See [credits and terms](#license-and-attribution).
 
@@ -74,7 +74,7 @@ voices a game may interrupt and what to restore.
 </details>
 
 [rules]: https://github.com/odipar/YMXS#implementing-a-player-or-a-reader
-[packing]: https://github.com/odipar/YMXR/blob/main/doc/tools.md#4-the-packers-flags-the-padding-and-the-fill
+[packing]: https://github.com/odipar/YMXR/blob/main/doc/writing.md#frame-rings
 
 <a id="where-the-code-went"></a>
 <a id="older-files-and-releases"></a>
@@ -97,7 +97,7 @@ players, converters and emulation rigs.
 [s]: https://github.com/odipar/YMXS/blob/main/doc/RELEASES.md
 [r]: https://github.com/odipar/YMXR/blob/main/doc/RELEASES.md
 [old]: https://github.com/odipar/YMXR/releases/tag/v0.3.12
-[src]: https://github.com/odipar/YMX/tree/0cab58a
+[src]: https://github.com/odipar/YMX/tree/0cab58a3f726bbf0da8c859578dc2b761946ffc2
 [notes]: https://github.com/odipar/YMX/blob/0cab58a3f726bbf0da8c859578dc2b761946ffc2/doc/RELEASES.md
 
 ## License and attribution
