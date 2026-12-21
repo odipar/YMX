@@ -19,7 +19,7 @@ to save memory by unpacking the music as it plays.
 RhYMe export. Then [make a looping copy][edit] and
 [switch between both versions on the ST][set].
 
-You can also [import YM5 or YM6 files][import].
+For YM5 or YM6 files, check [how each importer handles loops][import].
 
 [play]: https://github.com/odipar/YMXR#play-a-tune
 [edit]: https://github.com/odipar/YMXS#edit-loop
@@ -35,8 +35,10 @@ You can also [import YM5 or YM6 files][import].
 <summary>How the player stores music</summary>
 
 The player decodes changing columns ahead of time into circular
-buffers and stores constants once. Between frames, timer effects
-read uncompressed samples directly from DTX1 source tables.
+buffers and stores constants once. Timer ticks read samples directly
+from uncompressed DTX1 tables or [copy register values from the frame][copy].
+
+[copy]: https://github.com/odipar/YMXS/blob/main/doc/SPEC.md#38-copy-from-frame
 
 [DTX](https://github.com/odipar/DTX) defines the tables and their
 [68000 readers](https://github.com/odipar/DTX/tree/main/68k).
