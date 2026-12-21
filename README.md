@@ -82,9 +82,13 @@ voices a game may interrupt and what to restore.
 <details>
 <summary>Older files and releases</summary>
 
-Check file versions in [YMXS releases][s] and [YMXR releases][r].
-For old `.ymx` files, use [YMXR 0.3.12][old], the last reader. For new
-conversions, start from a YM dump or YMXS JSON.
+For the manual that matches your tools, open the release tag in
+the corresponding repository. Choose a reader by the file version.
+Check `version` in the [YMXS export][s] or the version word in
+the [YMXR header][r].
+
+For old `.ymx` files, use [YMXR 0.3.12][old], the last reader.
+For new conversions, start from YMXS JSON or a YM dump.
 
 The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
 covers the project history. The original `.yx6` player came from ST4.
@@ -94,8 +98,8 @@ players, converters and emulation rigs.
 
 </details>
 
-[s]: https://github.com/odipar/YMXS/blob/main/doc/RELEASES.md
-[r]: https://github.com/odipar/YMXR/blob/main/doc/RELEASES.md
+[s]: https://github.com/odipar/YMXS/blob/main/doc/RELEASES.md#file-compatibility
+[r]: https://github.com/odipar/YMXR/blob/main/doc/RELEASES.md#file-compatibility
 [old]: https://github.com/odipar/YMXR/releases/tag/v0.3.12
 [src]: https://github.com/odipar/YMX/tree/0cab58a3f726bbf0da8c859578dc2b761946ffc2
 [notes]: https://github.com/odipar/YMX/blob/0cab58a3f726bbf0da8c859578dc2b761946ffc2/doc/RELEASES.md
