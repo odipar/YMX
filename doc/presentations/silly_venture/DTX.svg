@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+<title id="title">DTX1 to DTX5 in YMXR</title>
+<desc id="description">DTX1 stores uncompressed source columns. Old DTX2 tables use ST4 on all columns. DTX3 uses ST4 only for changing columns. DTX4 and DTX5 use MAAT. Only DTX5 permits nested calls and reserves a stack per live column.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6f7f4" stroke="none" stroke-width="2"/>
+<text x="44" y="69" font-size="43" font-weight="700" text-anchor="start" fill="#112945">DTX encoders and decoders</text>
+<text x="1236" y="65" font-size="21" font-weight="700" text-anchor="end" fill="#415773">YMXR    /    TABLE FORMATS</text>
+<path d="M44 96H1236" stroke="#c5d0da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="142" font-size="22" font-weight="700" text-anchor="start" fill="#415773">Table</text>
+<text x="284" y="142" font-size="22" font-weight="700" text-anchor="start" fill="#415773">Encoder at export</text>
+<text x="757" y="142" font-size="22" font-weight="700" text-anchor="start" fill="#415773">Reader on the 68000</text>
+<rect x="44" y="162" width="1192" height="84" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="44" y="162" width="212" height="84" rx="9" fill="#ffead8" stroke="none" stroke-width="2"/>
+<text x="63" y="196" font-size="28" font-weight="700" text-anchor="start" fill="#a0390e">DTX1</text>
+<text x="63" y="226" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Stored sources</text>
+<text x="284" y="196" font-size="26" font-weight="700" text-anchor="start" fill="#a0390e">Raw columns</text>
+<text x="284" y="227" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Write each column uncompressed</text>
+<path d="M692 203H733m-11 -8l11 8l-11 8" stroke="#a0390e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="196" font-size="26" font-weight="700" text-anchor="start" fill="#a0390e">Direct access</text>
+<text x="757" y="227" font-size="21" font-weight="400" text-anchor="start" fill="#112945">No decompression or ring</text>
+<rect x="44" y="254" width="1192" height="84" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="44" y="254" width="212" height="84" rx="9" fill="#e7ebee" stroke="none" stroke-width="2"/>
+<text x="63" y="288" font-size="28" font-weight="700" text-anchor="start" fill="#415773">DTX2</text>
+<text x="63" y="318" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Legacy frames</text>
+<text x="284" y="288" font-size="26" font-weight="700" text-anchor="start" fill="#415773">ST4</text>
+<text x="284" y="319" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Pack every column separately</text>
+<path d="M692 295H733m-11 -8l11 8l-11 8" stroke="#415773" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="288" font-size="26" font-weight="700" text-anchor="start" fill="#415773">ST4 decoder</text>
+<text x="757" y="319" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring per column</text>
+<rect x="44" y="346" width="1192" height="84" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="44" y="346" width="212" height="84" rx="9" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="63" y="380" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">DTX3</text>
+<text x="63" y="410" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Frames · default</text>
+<text x="284" y="380" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">ST4</text>
+<text x="284" y="411" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Pack each live column into four streams</text>
+<path d="M692 387H733m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="380" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">ST4 decoder</text>
+<text x="757" y="411" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring per live column</text>
+<rect x="44" y="438" width="1192" height="84" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="44" y="438" width="212" height="84" rx="9" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="63" y="472" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">DTX4</text>
+<text x="63" y="502" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Frames · -dtx4</text>
+<text x="284" y="472" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT</text>
+<text x="284" y="503" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Encode live columns without nesting</text>
+<path d="M692 479H733m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="472" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT decoder</text>
+<text x="757" y="503" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring per live column, flat calls</text>
+<rect x="44" y="530" width="1192" height="84" rx="9" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="44" y="530" width="212" height="84" rx="9" fill="#e3eeff" stroke="none" stroke-width="2"/>
+<text x="63" y="564" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">DTX5</text>
+<text x="63" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Frames · -dtx5</text>
+<text x="284" y="564" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT with optional nesting</text>
+<text x="284" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Encode live columns and record depth D</text>
+<path d="M692 571H733m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="564" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT decoder with a stack</text>
+<text x="757" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring and D stack levels per live column</text>
+<text x="48" y="660" font-size="23" font-weight="700" text-anchor="start" fill="#134dc1">DTX3 to DTX5</text>
+<text x="235" y="660" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Store each constant column once. Only changing (live) columns need a decoder.</text>
+<text x="48" y="696" font-size="23" font-weight="700" text-anchor="start" fill="#415773">DTX2</text>
+<text x="235" y="696" font-size="23" font-weight="400" text-anchor="start" fill="#112945">YMXR rejects tune versions 3 to 6. Convert the original YM or YMXS again.</text>
+</g>
+</svg>
