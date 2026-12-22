@@ -1,22 +1,23 @@
 # YMX - Atari ST chiptunes
 
-Write a title theme in the **[RhYMe](https://rhyme.st/)** tracker and
-hear it on an Atari ST or in Hatari before you've built the title screen.
+Write a tune in the **[RhYMe](https://rhyme.st/)** tracker and play it
+on an Atari ST or in the Hatari emulator.
 
-Export the music as **YMXS**. **YMXR** turns that file into a
-playable ST program. [Reuse the player in your game or demo][game]
-to save memory by unpacking the music as it plays.
+RhYMe exports the tune as a **YMXS** file. **YMXR** turns that file into
+an ST program, or into music for [your game or demo][game]. The music
+stays packed in memory and is unpacked as it plays.
 
 <a id="play-a-tune"></a>
 <a id="what-can-i-do-with-the-music"></a>
 
 ## Where to start
 
-[Play Steen's *Hydrophobic Sealant*][play] using the supplied
-RhYMe export. Then [make a looping copy][edit] and
-[switch between both versions on the ST][set].
+1. [Play *Hydrophobic Sealant*][play] by Steen. The RhYMe export is
+   supplied.
+2. [Make a copy that loops][edit].
+3. [Put both in one program][set] and switch between them on the ST.
 
-For YM5 or YM6 files, check [where the import sets the loop][import].
+For a YM3, YM5 or YM6 file, see [where the import sets the loop][import].
 
 [play]: https://github.com/odipar/YMXR#play-a-tune
 [edit]: https://github.com/odipar/YMXS#edit-loop
@@ -34,9 +35,8 @@ For YM5 or YM6 files, check [where the import sets the loop][import].
 
 [![A tune goes down through YMXS, YMXR, DTX and ST4 or MAAT on the PC, across in the file, and up through the same projects on the Atari ST to the MFP timers and the YM2149](doc/architecture.svg)](doc/architecture.svg)
 
-On the PC a tune goes down through the projects. The file has the
-packed tune and the player. On the ST the tune comes back up through
-the same projects to the chips.
+On the PC a tune goes down through the projects into a file with the
+packed tune and the player. On the ST it comes back up to the chips.
 
 | Project | What it adds |
 |---|---|
@@ -46,27 +46,29 @@ the same projects to the chips.
 | [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
 | [MAAT](https://github.com/odipar/MAAT) | A packing for less memory or fewer cycles |
 
-**When does the player run?** Once a frame, called from the vertical
-blank or Timer C, and at each interrupt of a timer that plays a source.
+**When does the player run?** Once a frame, from the vertical blank or a
+timer, and at each interrupt of a timer that plays a source. The timer for
+the frame is Timer C, or Timer D if the tune uses Timer C.
 
-**Does a game need a player for each tune?** No. Make one player for
-the tunes of the game, and load [each tune from a separate file][game].
+**Does a game need a player for each tune?** No. Make one player for the
+tunes of the game, and load [each tune from a separate file][game].
 
 <a id="why-does-one-tune-use-two-table-formats"></a>
 
 <details>
 <summary>How the player stores music</summary>
 
-The player decodes changing columns ahead of time into circular
-buffers and stores constants once. Timer ticks read samples directly
-from uncompressed DTX1 tables or [copy register values from the frame][copy].
+The player unpacks the columns that change into ring buffers, ahead of
+time. A column with one value throughout is stored once. A timer tick
+reads its samples from an unpacked DTX1 table, or
+[copies register values from the frame][copy].
 
 [copy]: https://github.com/odipar/YMXS/blob/main/doc/SPEC.md#38-copy-from-frame
 
 [DTX](https://github.com/odipar/DTX) defines the tables and their
 [68000 readers](https://github.com/odipar/DTX/tree/main/68k).
-The [encoder][enc] packs the frame table. The [binder][bind] includes
-the matching decoder in the SNDH file.
+The [encoder][enc] packs the table of frames, and the [binder][bind]
+adds the matching decoder to the SNDH file.
 
 | Option | Format | Encoder | 68000 decoder |
 |---|---|---|---|
@@ -75,8 +77,10 @@ the matching decoder in the SNDH file.
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
 | `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for the fewest cycles |
 
-DTX2 used ST4 for every column. Reconvert the YMXS tune or YM dump.
-See [experiments][experiments] and [playback costs][costs].
+DTX2 is the older format, with ST4 for every column. To replace a DTX2
+file, convert its YMXS tune or YM dump again.
+[Experiments][experiments] and [playback costs][costs] compare the
+formats.
 
 </details>
 
@@ -90,12 +94,12 @@ See [experiments][experiments] and [playback costs][costs].
 <details>
 <summary>Building another player</summary>
 
-See [YMXS playback rules and examples][rules] for implementing and
-testing a player. Preload the rows or [stream the table][packing] as
-YMXR does. Keep source rows available for ticks.
+Start from the [YMXS playback rules and examples][rules]. Load every row
+first, or [stream the table][packing] as YMXR does. Keep the source rows
+in memory, because the ticks read them.
 
-A spare timer can still write a register the music uses. Decide which
-voices a game may interrupt and what to restore.
+A game effect on a free timer can still write a register the music uses.
+Decide which voices it may interrupt and what to restore afterwards.
 
 </details>
 
@@ -108,20 +112,22 @@ voices a game may interrupt and what to restore.
 <details>
 <summary>Older files and releases</summary>
 
-For the manual that matches your tools, open the release tag in
-the corresponding repository. Choose a reader by the file version.
-Check `version` in the [YMXS export][s] or the version word in
-the [YMXR header][r].
+**Where is the manual of my version?** At the release tag, in the
+repository of the tool.
 
-For old `.ymx` files, use [YMXR 0.3.12][old], the last reader.
-For new conversions, start from YMXS JSON or a YM dump.
+**Which release reads my file?** That depends on the version of the file.
+Look for `version` in a [YMXS file][s], or for the version word in a
+[YMXR header][r]. For an old `.ymx` file, use [YMXR 0.3.12][old], the last
+release that reads it. For a new conversion, start from the YMXS file or
+the YM dump.
 
-The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
-covers the project history up to November 2026. The original `.yx6`
-player began in [ST1](https://github.com/odipar/ST1) and moved to ST4.
-See the [YMX sources][src], [release notes][notes] and tags
-`binaries-v0.4.1` to `binaries-v0.10.1` for the earlier format,
-players, converters and emulation rigs.
+**Where is the earlier work?** The
+[Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
+has the history up to November 2026. The `.yx6` player began in
+[ST1](https://github.com/odipar/ST1) and moved to ST4. For the earlier
+format, players and tools, see the [YMX sources][src], the
+[release notes][notes] and the tags `binaries-v0.4.1` to
+`binaries-v0.10.1`.
 
 </details>
 
