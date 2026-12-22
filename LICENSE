@@ -18,7 +18,7 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
 
    You may implement each format freely. Acknowledge the projects
    you use in your documentation. For the ST4 decoder (DTX3), credit
-   ZX1 via ST4. For the MAAT decoder (DTX4 and DTX5), credit MAAT.
+   ZX1 via ST4. For the MAAT decoder (DTX4 to DTX6), credit MAAT.
    The ST4 and MAAT compressors have separate BSD 3-Clause notices
    in their respective projects.
 
