@@ -1,16 +1,13 @@
 # YMX - Atari ST chiptunes
 
-Write a title theme in the **RhYMe** tracker and hear it on an
-Atari ST or in Hatari before you've built the title screen.
+Write a title theme in the **[RhYMe](https://rhyme.st/)** tracker and
+hear it on an Atari ST or in Hatari before you've built the title screen.
 
 Export the music as **YMXS**. **YMXR** turns that file into a
 playable ST program. [Reuse the player in your game or demo][game]
 to save memory by unpacking the music as it plays.
 
 <a id="play-a-tune"></a>
-<a id="the-four-repositories"></a>
-<a id="projects"></a>
-<a id="how-a-tune-reaches-the-chips"></a>
 <a id="what-can-i-do-with-the-music"></a>
 
 ## Where to start
@@ -19,15 +16,41 @@ to save memory by unpacking the music as it plays.
 RhYMe export. Then [make a looping copy][edit] and
 [switch between both versions on the ST][set].
 
-For YM5 or YM6 files, check [how each importer handles loops][import].
+For YM5 or YM6 files, check [where the import sets the loop][import].
 
 [play]: https://github.com/odipar/YMXR#play-a-tune
 [edit]: https://github.com/odipar/YMXS#edit-loop
 [set]: https://github.com/odipar/YMXR#converting-and-playing
 [game]: https://github.com/odipar/YMXR#game-player
-[import]: https://github.com/odipar/YMXR/blob/main/doc/tools.md#ym-import
+[import]: https://github.com/odipar/YMXS/blob/main/doc/tools.md#9-ym-to-ymxs
 
 **AI wrote most of YMX.** See [credits and terms](#license-and-attribution).
+
+<a id="the-four-repositories"></a>
+<a id="projects"></a>
+<a id="how-a-tune-reaches-the-chips"></a>
+
+## How the parts fit together
+
+[![A tune goes down through YMXS, YMXR, DTX and ST4 or MAAT on the PC, across in the file, and up through the same projects on the Atari ST to the MFP timers and the YM2149](doc/architecture.svg)](doc/architecture.svg)
+
+On the PC a tune goes down through the projects. The file has the
+packed tune and the player. On the ST the tune comes back up through
+the same projects to the chips.
+
+| Project | What it adds |
+|---|---|
+| [YMXS](https://github.com/odipar/YMXS) | The tune as text, and the rules of its playback |
+| [YMXR](https://github.com/odipar/YMXR) | The encoder and the 68000 player |
+| [DTX](https://github.com/odipar/DTX) | The tables in the file, and their 68000 reader |
+| [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
+| [MAAT](https://github.com/odipar/MAAT) | A packing for less memory or fewer cycles |
+
+**When does the player run?** Once a frame, called from the vertical
+blank or Timer C, and at each interrupt of a timer that plays a source.
+
+**Does a game need a player for each tune?** No. Make one player for
+the tunes of the game, and load [each tune from a separate file][game].
 
 <a id="why-does-one-tune-use-two-table-formats"></a>
 
@@ -50,6 +73,7 @@ the matching decoder in the SNDH file.
 | `-dtx3` (default) | DTX3 | [ST4](https://github.com/odipar/ST4) | ST4 |
 | `-dtx4` | DTX4 | [MAAT](https://github.com/odipar/MAAT) | MAAT without nested calls |
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
+| `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for the fewest cycles |
 
 DTX2 used ST4 for every column. Reconvert the YMXS tune or YM dump.
 See [experiments][experiments] and [playback costs][costs].
@@ -93,7 +117,8 @@ For old `.ymx` files, use [YMXR 0.3.12][old], the last reader.
 For new conversions, start from YMXS JSON or a YM dump.
 
 The [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
-covers the project history. The original `.yx6` player came from ST4.
+covers the project history up to November 2026. The original `.yx6`
+player began in [ST1](https://github.com/odipar/ST1) and moved to ST4.
 See the [YMX sources][src], [release notes][notes] and tags
 `binaries-v0.4.1` to `binaries-v0.10.1` for the earlier format,
 players, converters and emulation rigs.

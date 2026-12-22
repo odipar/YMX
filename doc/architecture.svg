@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 968" role="img" aria-labelledby="title desc" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="title">How YMXS, YMXR, DTX, ST4 and MAAT bring a tune to the chips of the Atari ST</title>
+  <desc id="desc">Top to bottom, five projects: YMXS defines a tune and its playback, YMXR encodes and plays it, DTX stores the tables, and ST4 or MAAT packs their changing columns. Left to right: the PC, the file, the Atari ST. Frame rows go down through all of them on the PC, across in the file and up on the ST, where the 68000 decodes them into rings and writes a row to the MFP timers and the YM2149 at each frame. Sources cross at the DTX level uncompressed, and each timer interrupt writes one of their values to the YM2149.</desc>
+  <style>
+      .m{font-family:Menlo,Consolas,'Courier New',monospace;font-size:13.5px}
+      .ground{fill:#fdfcf8;stroke:#d9d6cc}
+      .ink{fill:#1b2430}
+      .mut{fill:#55606e}
+      .on{fill:#ffffff}
+      .box{fill:#ffffff}
+      .chip{fill:#20262e;stroke:#8b94a0}
+      .pin{fill:#8b94a0}
+      .chipt{fill:#f5f7fa}
+      .chipm{fill:#b9c2cd}
+      .cpu{fill:none;stroke:#55606e}
+      .cell{fill:#c9dcef}
+      .flow{stroke:#1b2430}
+      .head{fill:#1b2430}
+      .ymxs{fill:#6a45c0}
+      .s-ymxs{stroke:#6a45c0}
+      .b-ymxs{fill:#f1ecfb}
+      .ymxr{fill:#0b7565}
+      .s-ymxr{stroke:#0b7565}
+      .b-ymxr{fill:#e4f3ef}
+      .dtx{fill:#1b66ad}
+      .s-dtx{stroke:#1b66ad}
+      .b-dtx{fill:#e6f0fa}
+      .st4{fill:#b34a0c}
+      .s-st4{stroke:#b34a0c}
+      .b-st4{fill:#fbece1}
+      .maat{fill:#a02c68}
+      .s-maat{stroke:#a02c68}
+      .b-maat{fill:#fae8f1}
+    @media (prefers-color-scheme: dark) {
+      .ground{fill:#11161c;stroke:#323c48}
+      .ink{fill:#e9edf2}
+      .mut{fill:#a9b4c1}
+      .on{fill:#11161c}
+      .box{fill:#1a212a}
+      .chip{fill:#05080b;stroke:#77828f}
+      .pin{fill:#77828f}
+      .chipt{fill:#f5f7fa}
+      .chipm{fill:#aeb9c6}
+      .cpu{fill:none;stroke:#a9b4c1}
+      .cell{fill:#2b4766}
+      .flow{stroke:#e9edf2}
+      .head{fill:#e9edf2}
+      .ymxs{fill:#b49bf5}
+      .s-ymxs{stroke:#b49bf5}
+      .b-ymxs{fill:#201c33}
+      .ymxr{fill:#4fc7b2}
+      .s-ymxr{stroke:#4fc7b2}
+      .b-ymxr{fill:#12282a}
+      .dtx{fill:#74b4f2}
+      .s-dtx{stroke:#74b4f2}
+      .b-dtx{fill:#14243a}
+      .st4{fill:#f39a5c}
+      .s-st4{stroke:#f39a5c}
+      .b-st4{fill:#2f1f16}
+      .maat{fill:#ef86b8}
+      .s-maat{stroke:#ef86b8}
+      .b-maat{fill:#2f1a27}
+    }
+  </style>
+  <defs>
+    <marker id="rows" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+    <marker id="thin" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+  </defs>
+
+  <!-- ground and the band of each project -->
+  <rect x="1" y="1" width="1198" height="966" rx="12" class="ground"/>
+  <rect x="12" y="250" width="1176" height="112" rx="8" class="b-ymxs"/>
+  <rect x="12" y="378" width="1176" height="142" rx="8" class="b-ymxr"/>
+  <rect x="12" y="536" width="1176" height="200" rx="8" class="b-dtx"/>
+  <rect x="12" y="752" width="1176" height="84" rx="8" class="b-st4"/>
+  <rect x="12" y="844" width="1176" height="84" rx="8" class="b-maat"/>
+
+  <!-- what each project is -->
+  <text x="28" y="288" class="ymxs" font-size="24" font-weight="800">YMXS</text>
+  <text x="28" y="309" class="ink" font-size="14">defines a tune</text>
+  <text x="28" y="327" class="ink" font-size="14">and its playback</text>
+  <text x="28" y="416" class="ymxr" font-size="24" font-weight="800">YMXR</text>
+  <text x="28" y="437" class="ink" font-size="14">encodes the tune</text>
+  <text x="28" y="455" class="ink" font-size="14">for the ST, and</text>
+  <text x="28" y="473" class="ink" font-size="14">plays it there</text>
+  <text x="28" y="574" class="dtx" font-size="24" font-weight="800">DTX</text>
+  <text x="28" y="595" class="ink" font-size="14">stores tables,</text>
+  <text x="28" y="613" class="ink" font-size="14">and reads them</text>
+  <text x="28" y="631" class="ink" font-size="14">a row at a time</text>
+  <text x="28" y="786" class="st4" font-size="24" font-weight="800">ST4</text>
+  <text x="28" y="807" class="ink" font-size="14">packs columns,</text>
+  <text x="28" y="825" class="ink" font-size="14">the default</text>
+  <text x="28" y="878" class="maat" font-size="24" font-weight="800">MAAT</text>
+  <text x="28" y="899" class="ink" font-size="14">packs columns,</text>
+  <text x="28" y="917" class="ink" font-size="14">smaller or faster</text>
+
+  <!-- the three places -->
+  <text x="188" y="34" class="head" font-size="20" font-weight="800">On the PC</text>
+  <text x="188" y="54" class="mut" font-size="14">the tools convert the tune</text>
+  <text x="478" y="34" class="head" font-size="20" font-weight="800">In the file</text>
+  <text x="478" y="54" class="mut" font-size="14">TUNE.PRG or tune.sndh</text>
+  <text x="746" y="34" class="head" font-size="20" font-weight="800">On the Atari ST</text>
+  <text x="746" y="54" class="mut" font-size="14">the player runs</text>
+
+  <!-- where a tune comes from -->
+  <rect x="188" y="150" width="76" height="58" rx="6" class="box flow" stroke-width="1.25"/>
+  <text x="226.0" y="175" class="ink" font-size="15" font-weight="700" text-anchor="middle">RhYMe</text>
+  <text x="226.0" y="195" class="mut" font-size="13" text-anchor="middle">tracker</text>
+  <path d="M226 208V256" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <rect x="270" y="150" width="84" height="58" rx="6" class="box flow" stroke-width="1.25"/>
+  <text x="312.0" y="175" class="ink" font-size="15" font-weight="700" text-anchor="middle">YM5, YM6</text>
+  <text x="312.0" y="195" class="mut" font-size="13" text-anchor="middle">dumps</text>
+  <path d="M312 208V256" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <rect x="360" y="150" width="84" height="58" rx="6" class="box flow" stroke-width="1.25"/>
+  <text x="402.0" y="175" class="ink" font-size="15" font-weight="700" text-anchor="middle">CSV</text>
+  <text x="402.0" y="195" class="mut" font-size="13" text-anchor="middle">spreadsheet</text>
+  <path d="M402 208V256" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <text x="188" y="122" class="ink" font-size="15" font-weight="700">Compose, import or edit</text>
+
+  <!-- the two kinds of line -->
+  <text x="478" y="122" class="ink" font-size="15" font-weight="700">Follow the lines</text>
+  <path d="M478 158H520" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <text x="538" y="155" class="ink" font-size="15" font-weight="700">Frame rows</text>
+  <text x="538" y="173" class="mut" font-size="14">registers and timers</text>
+  <path d="M478 199H522" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <text x="538" y="196" class="ink" font-size="15" font-weight="700">Sources</text>
+  <text x="538" y="214" class="mut" font-size="14">samples and waves</text>
+
+  <!-- YMXS -->
+  <rect x="188" y="264" width="256" height="84" rx="6" class="box s-ymxs" stroke-width="1.75"/>
+  <text x="202" y="288" class="ymxs" font-size="17" font-weight="700">The tune, as text</text>
+  <text x="202" y="309" class="ink" font-size="15">JSON or CSV: one row a frame,</text>
+  <text x="202" y="328" class="ink" font-size="15">and the sources its timers play</text>
+  <text x="595.0" y="300" class="ymxs" font-size="15" font-weight="700" text-anchor="middle">◀ the data of a tune</text>
+  <text x="595.0" y="324" class="ymxs" font-size="15" font-weight="700" text-anchor="middle">what playback does ▶</text>
+
+  <!-- YMXR on the PC and in the file -->
+  <rect x="188" y="392" width="256" height="114" rx="6" class="box s-ymxr" stroke-width="1.75"/>
+  <text x="202" y="416" class="ymxr" font-size="17" font-weight="700">The encoder</text>
+  <text x="202" y="437" class="ink" font-size="15">A table for the frame rows,</text>
+  <text x="202" y="456" class="ink" font-size="15">and one for each source</text>
+  <text x="202" y="475" class="ink m" font-size="15">ymxs-to-prg, ymxs-to-sndh</text>
+  <path d="M240 348V382" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M330 348V384" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <rect x="470" y="384" width="250" height="552" rx="8" class="cpu" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <rect x="482" y="396" width="226" height="106" rx="6" class="box s-ymxr" stroke-width="1.75"/>
+  <text x="496" y="420" class="ymxr" font-size="17" font-weight="700">The player</text>
+  <text x="496" y="441" class="ink" font-size="15">68000 code: tick, frame,</text>
+  <text x="496" y="460" class="ink" font-size="15">table reader and decoder,</text>
+  <text x="496" y="479" class="ink" font-size="15">only what the tune uses</text>
+
+  <!-- DTX on the PC and in the file -->
+  <rect x="188" y="552" width="256" height="126" rx="6" class="box s-dtx" stroke-width="1.75"/>
+  <text x="202" y="576" class="dtx" font-size="17" font-weight="700">The table writer</text>
+  <text x="202" y="597" class="ink" font-size="15">Stores a constant column once.</text>
+  <text x="202" y="616" class="ink" font-size="15">Leaves a source uncompressed,</text>
+  <text x="202" y="635" class="ink" font-size="15">so a timer reads it at once.</text>
+  <text x="202" y="654" class="ink" font-size="15">Packs the changing columns:</text>
+  <path d="M240 506V542" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M330 506V544" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <rect x="482" y="552" width="226" height="62" rx="6" class="box s-dtx" stroke-width="1.75"/>
+  <text x="496" y="576" class="dtx" font-size="17" font-weight="700">Source tables</text>
+  <text x="496" y="597" class="ink" font-size="15">DTX1, uncompressed</text>
+  <path d="M444 584H474" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <rect x="482" y="628" width="226" height="294" rx="6" class="box s-dtx" stroke-width="1.75"/>
+  <text x="496" y="652" class="dtx" font-size="17" font-weight="700">Tune table</text>
+  <text x="496" y="674" class="ink" font-size="15">DTX3 to DTX6: constants,</text>
+  <text x="496" y="693" class="ink" font-size="15">and each changing column</text>
+  <text x="496" y="712" class="ink" font-size="15">packed by one of these:</text>
+
+  <!-- ST4 and MAAT, side by side: a tune table uses one of them -->
+  <rect x="232" y="763" width="212" height="62" rx="6" class="box s-st4" stroke-width="1.75"/>
+  <text x="246" y="787" class="st4" font-size="17" font-weight="700">ST4 packer</text>
+  <text x="246" y="808" class="ink" font-size="15">four aligned streams</text>
+  <rect x="494" y="763" width="202" height="62" rx="6" class="b-st4 s-st4" stroke-width="1.75"/>
+  <text x="508" y="787" class="st4" font-size="17" font-weight="700">DTX3</text>
+  <text x="508" y="808" class="ink" font-size="15">packed columns</text>
+  <rect x="764" y="763" width="300" height="62" rx="6" class="box s-st4" stroke-width="1.75"/>
+  <text x="778" y="787" class="st4" font-size="17" font-weight="700">ST4 decoder</text>
+  <text x="778" y="808" class="ink" font-size="15">unpacks the next rows of a column</text>
+  <path d="M206 794H222" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M444 794H484" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M696 794H754" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M1064 794H1120" class="flow" fill="none" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="232" y="855" width="212" height="62" rx="6" class="box s-maat" stroke-width="1.75"/>
+  <text x="246" y="879" class="maat" font-size="17" font-weight="700">MAAT packer</text>
+  <text x="246" y="900" class="ink" font-size="15">whole-byte tokens</text>
+  <rect x="494" y="855" width="202" height="62" rx="6" class="b-maat s-maat" stroke-width="1.75"/>
+  <text x="508" y="879" class="maat" font-size="17" font-weight="700">DTX4, DTX5, DTX6</text>
+  <text x="508" y="900" class="ink" font-size="15">packed columns</text>
+  <rect x="764" y="855" width="300" height="62" rx="6" class="box s-maat" stroke-width="1.75"/>
+  <text x="778" y="879" class="maat" font-size="17" font-weight="700">MAAT decoder</text>
+  <text x="778" y="900" class="ink" font-size="15">unpacks the next rows of a column</text>
+  <path d="M206 886H222" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M444 886H484" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M696 886H754" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M1064 886H1120" class="flow" fill="none" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M206 678V886H222" class="flow" fill="none" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- the 68000 runs the YMXR, DTX, ST4 and MAAT code -->
+  <rect x="740" y="404" width="6" height="8" class="pin"/>
+  <rect x="1176" y="404" width="6" height="8" class="pin"/>
+  <rect x="740" y="438" width="6" height="8" class="pin"/>
+  <rect x="1176" y="438" width="6" height="8" class="pin"/>
+  <rect x="740" y="472" width="6" height="8" class="pin"/>
+  <rect x="1176" y="472" width="6" height="8" class="pin"/>
+  <rect x="740" y="506" width="6" height="8" class="pin"/>
+  <rect x="1176" y="506" width="6" height="8" class="pin"/>
+  <rect x="740" y="540" width="6" height="8" class="pin"/>
+  <rect x="1176" y="540" width="6" height="8" class="pin"/>
+  <rect x="740" y="574" width="6" height="8" class="pin"/>
+  <rect x="1176" y="574" width="6" height="8" class="pin"/>
+  <rect x="740" y="608" width="6" height="8" class="pin"/>
+  <rect x="1176" y="608" width="6" height="8" class="pin"/>
+  <rect x="740" y="642" width="6" height="8" class="pin"/>
+  <rect x="1176" y="642" width="6" height="8" class="pin"/>
+  <rect x="740" y="676" width="6" height="8" class="pin"/>
+  <rect x="1176" y="676" width="6" height="8" class="pin"/>
+  <rect x="740" y="710" width="6" height="8" class="pin"/>
+  <rect x="1176" y="710" width="6" height="8" class="pin"/>
+  <rect x="740" y="744" width="6" height="8" class="pin"/>
+  <rect x="1176" y="744" width="6" height="8" class="pin"/>
+  <rect x="740" y="778" width="6" height="8" class="pin"/>
+  <rect x="1176" y="778" width="6" height="8" class="pin"/>
+  <rect x="740" y="812" width="6" height="8" class="pin"/>
+  <rect x="1176" y="812" width="6" height="8" class="pin"/>
+  <rect x="740" y="846" width="6" height="8" class="pin"/>
+  <rect x="1176" y="846" width="6" height="8" class="pin"/>
+  <rect x="740" y="880" width="6" height="8" class="pin"/>
+  <rect x="1176" y="880" width="6" height="8" class="pin"/>
+  <rect x="740" y="914" width="6" height="8" class="pin"/>
+  <rect x="1176" y="914" width="6" height="8" class="pin"/>
+  <rect x="746" y="372" width="430" height="572" rx="8" class="cpu" stroke-width="2"/>
+  <rect x="919.333" y="344" width="6" height="6" class="pin"/>
+  <rect x="919.333" y="388" width="6" height="6" class="pin"/>
+  <rect x="938.667" y="344" width="6" height="6" class="pin"/>
+  <rect x="938.667" y="388" width="6" height="6" class="pin"/>
+  <rect x="958" y="344" width="6" height="6" class="pin"/>
+  <rect x="958" y="388" width="6" height="6" class="pin"/>
+  <rect x="977.333" y="344" width="6" height="6" class="pin"/>
+  <rect x="977.333" y="388" width="6" height="6" class="pin"/>
+  <rect x="996.667" y="344" width="6" height="6" class="pin"/>
+  <rect x="996.667" y="388" width="6" height="6" class="pin"/>
+  <rect x="903" y="350" width="116" height="38" rx="4" class="chip"/>
+  <circle cx="914" cy="377" r="3" class="pin"/>
+  <text x="961.0" y="375.0" class="chipt" font-size="18" font-weight="700" text-anchor="middle">68000</text>
+  <rect x="711" y="424" width="33" height="16" rx="0" class="b-ymxr"/>
+  <path d="M704 449H734" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <text x="727" y="437" class="mut" font-size="14" text-anchor="middle">runs</text>
+
+  <!-- YMXR on the ST: the tick on the left, the frame on the right -->
+  <rect x="762" y="396" width="192" height="106" rx="6" class="box s-ymxr" stroke-width="1.75"/>
+  <text x="776" y="420" class="ymxr" font-size="17" font-weight="700">Timer tick</text>
+  <text x="776" y="441" class="ink" font-size="15">Reads one source row,</text>
+  <text x="776" y="460" class="ink" font-size="15">applies any mapping,</text>
+  <text x="776" y="479" class="ink" font-size="15">and writes the value</text>
+  <rect x="968" y="396" width="192" height="106" rx="6" class="box s-ymxr" stroke-width="1.75"/>
+  <text x="982" y="420" class="ymxr" font-size="17" font-weight="700">Frame</text>
+  <text x="982" y="441" class="ink" font-size="15">Reads one row: sets the</text>
+  <text x="982" y="460" class="ink" font-size="15">timers, then writes the</text>
+  <text x="982" y="479" class="ink" font-size="15">registers</text>
+  <path d="M708 584H858V512" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <text x="868" y="540" class="mut" font-size="14">read in place</text>
+
+  <!-- DTX on the ST: a read row and a refilled column of the rings -->
+  <rect x="762" y="604" width="398" height="132" rx="6" class="box s-dtx" stroke-width="1.75"/>
+  <text x="776" y="630" class="dtx" font-size="17" font-weight="700">The table reader</text>
+  <text x="776" y="653" class="ink" font-size="15">Reads a row of the rings in</text>
+  <text x="776" y="672" class="ink" font-size="15">RAM at each frame, and</text>
+  <text x="776" y="691" class="ink" font-size="15">refills one column at most</text>
+  <text x="776" y="710" class="ink" font-size="15">for the frames to come</text>
+  <rect x="983" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1002" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1021" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1040" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1059" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1078" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1097" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1116" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1135" y="622" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="983" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1002" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1021" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1040" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1059" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1078" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1097" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1116" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="1135" y="638" width="17" height="14" rx="1.5" class="ymxr"/>
+  <rect x="983" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1002" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1021" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1040" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1059" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1078" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1097" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1116" y="654" width="17" height="14" rx="1.5" class="dtx"/>
+  <rect x="1135" y="654" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="983" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1002" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1021" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1040" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1059" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1078" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1097" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1116" y="670" width="17" height="14" rx="1.5" class="dtx"/>
+  <rect x="1135" y="670" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="983" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1002" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1021" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1040" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1059" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1078" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1097" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1116" y="686" width="17" height="14" rx="1.5" class="dtx"/>
+  <rect x="1135" y="686" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="983" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1002" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1021" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1040" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1059" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1078" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1097" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <rect x="1116" y="702" width="17" height="14" rx="1.5" class="dtx"/>
+  <rect x="1135" y="702" width="17" height="14" rx="1.5" class="cell"/>
+  <path d="M1120 886V731" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <path d="M1064 604V512" class="flow" fill="none" stroke-width="4" stroke-linejoin="round" marker-end="url(#rows)"/>
+  <text x="1076" y="540" class="mut" font-size="14">one row</text>
+
+  <!-- the chips -->
+  <rect x="779.947" y="76" width="6" height="6" class="pin"/>
+  <rect x="779.947" y="134" width="6" height="6" class="pin"/>
+  <rect x="800.895" y="76" width="6" height="6" class="pin"/>
+  <rect x="800.895" y="134" width="6" height="6" class="pin"/>
+  <rect x="821.842" y="76" width="6" height="6" class="pin"/>
+  <rect x="821.842" y="134" width="6" height="6" class="pin"/>
+  <rect x="842.789" y="76" width="6" height="6" class="pin"/>
+  <rect x="842.789" y="134" width="6" height="6" class="pin"/>
+  <rect x="863.737" y="76" width="6" height="6" class="pin"/>
+  <rect x="863.737" y="134" width="6" height="6" class="pin"/>
+  <rect x="884.684" y="76" width="6" height="6" class="pin"/>
+  <rect x="884.684" y="134" width="6" height="6" class="pin"/>
+  <rect x="905.632" y="76" width="6" height="6" class="pin"/>
+  <rect x="905.632" y="134" width="6" height="6" class="pin"/>
+  <rect x="926.579" y="76" width="6" height="6" class="pin"/>
+  <rect x="926.579" y="134" width="6" height="6" class="pin"/>
+  <rect x="947.526" y="76" width="6" height="6" class="pin"/>
+  <rect x="947.526" y="134" width="6" height="6" class="pin"/>
+  <rect x="968.474" y="76" width="6" height="6" class="pin"/>
+  <rect x="968.474" y="134" width="6" height="6" class="pin"/>
+  <rect x="989.421" y="76" width="6" height="6" class="pin"/>
+  <rect x="989.421" y="134" width="6" height="6" class="pin"/>
+  <rect x="1010.37" y="76" width="6" height="6" class="pin"/>
+  <rect x="1010.37" y="134" width="6" height="6" class="pin"/>
+  <rect x="1031.32" y="76" width="6" height="6" class="pin"/>
+  <rect x="1031.32" y="134" width="6" height="6" class="pin"/>
+  <rect x="1052.26" y="76" width="6" height="6" class="pin"/>
+  <rect x="1052.26" y="134" width="6" height="6" class="pin"/>
+  <rect x="1073.21" y="76" width="6" height="6" class="pin"/>
+  <rect x="1073.21" y="134" width="6" height="6" class="pin"/>
+  <rect x="1094.16" y="76" width="6" height="6" class="pin"/>
+  <rect x="1094.16" y="134" width="6" height="6" class="pin"/>
+  <rect x="1115.11" y="76" width="6" height="6" class="pin"/>
+  <rect x="1115.11" y="134" width="6" height="6" class="pin"/>
+  <rect x="1136.05" y="76" width="6" height="6" class="pin"/>
+  <rect x="1136.05" y="134" width="6" height="6" class="pin"/>
+  <rect x="762" y="82" width="398" height="52" rx="4" class="chip"/>
+  <circle cx="773" cy="123" r="3" class="pin"/>
+  <text x="961.0" y="105.0" class="chipt" font-size="18" font-weight="700" text-anchor="middle">YM2149 sound chip</text>
+  <text x="961.0" y="125.0" class="chipm" font-size="14" text-anchor="middle">3 voices, noise, envelope</text>
+  <rect x="878" y="170" width="6" height="6" class="pin"/>
+  <rect x="878" y="226" width="6" height="6" class="pin"/>
+  <rect x="898" y="170" width="6" height="6" class="pin"/>
+  <rect x="898" y="226" width="6" height="6" class="pin"/>
+  <rect x="918" y="170" width="6" height="6" class="pin"/>
+  <rect x="918" y="226" width="6" height="6" class="pin"/>
+  <rect x="938" y="170" width="6" height="6" class="pin"/>
+  <rect x="938" y="226" width="6" height="6" class="pin"/>
+  <rect x="958" y="170" width="6" height="6" class="pin"/>
+  <rect x="958" y="226" width="6" height="6" class="pin"/>
+  <rect x="978" y="170" width="6" height="6" class="pin"/>
+  <rect x="978" y="226" width="6" height="6" class="pin"/>
+  <rect x="998" y="170" width="6" height="6" class="pin"/>
+  <rect x="998" y="226" width="6" height="6" class="pin"/>
+  <rect x="1018" y="170" width="6" height="6" class="pin"/>
+  <rect x="1018" y="226" width="6" height="6" class="pin"/>
+  <rect x="1038" y="170" width="6" height="6" class="pin"/>
+  <rect x="1038" y="226" width="6" height="6" class="pin"/>
+  <rect x="861" y="176" width="200" height="50" rx="4" class="chip"/>
+  <circle cx="872" cy="215" r="3" class="pin"/>
+  <text x="961.0" y="198.0" class="chipt" font-size="18" font-weight="700" text-anchor="middle">MFP 68901</text>
+  <text x="961.0" y="218.0" class="chipm" font-size="14" text-anchor="middle">Timers A to D</text>
+  <path d="M790 396V146" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <path d="M1132 396V146" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <path d="M1030 396V238" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <path d="M892 232V386" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
+  <text x="798" y="300" class="ink" font-size="14" font-weight="600" text-anchor="start">source</text>
+  <text x="900" y="300" class="ink" font-size="14" font-weight="600" text-anchor="start">interrupt</text>
+  <text x="1022" y="300" class="ink" font-size="14" font-weight="600" text-anchor="end">timer</text>
+  <text x="1124" y="300" class="ink" font-size="14" font-weight="600" text-anchor="end">register</text>
+  <text x="798" y="318" class="ink" font-size="14" font-weight="600" text-anchor="start">values</text>
+  <text x="1022" y="318" class="ink" font-size="14" font-weight="600" text-anchor="end">rates</text>
+  <text x="1124" y="318" class="ink" font-size="14" font-weight="600" text-anchor="end">values</text>
+</svg>
