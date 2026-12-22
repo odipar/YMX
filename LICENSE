@@ -4,9 +4,9 @@ YMX License
 YMX documents Atari ST tune data (YMXS), the player (YMXR), its
 tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
 
-1. THIS DOCUMENT. README.md, AGENTS.md, CLAUDE.md and this file are
-   Copyright (c) 2026 Robbert van Dalen. Quote and cite them freely,
-   naming YMX as the source.
+1. THIS DOCUMENT. README.md, AGENTS.md, CLAUDE.md, the diagram
+   doc/architecture.svg and this file are Copyright (c) 2026 Robbert
+   van Dalen. Quote and cite them freely, naming YMX as the source.
 
 2. RELATED PROJECTS. Each project publishes its terms in its LICENSE.
 
