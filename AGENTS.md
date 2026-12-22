@@ -42,7 +42,7 @@ player *assumes* a rule, a document *defines* an operation, a reader
 ## No possessive decoration
 
 `a table of its own` is `a table`, and `the two chips' own figures` are `the
-figures of the two chips`. Drop *own* wherever the sentence stands without
+figures of the two chips`. Drop *own* wherever the sentence reads without
 it, and prefer *each*, *separate* or *a* to a possessive: `each timer is a
 separate object`, `each source opens a table`.
 
@@ -87,11 +87,11 @@ instead:
 ## The verb that says the action
 
 Something *uses* a resource, a bit *marks* a case, a code *selects* an option,
-a field *is* the value it stands for. Reserve *names* for what a thing is
+a field *is* the value it encodes. Reserve *names* for what a thing is
 called.
 
-Five stand-ins for the action are struck, and a test reads every document for
-them:
+Seven stand-ins for the action are struck. YMXR has a test that reads its
+documents for them:
 
 - **holds.** `what a tune holds` is `the tune data structure`. A table *has*
   columns, a register *keeps* a value, a file *has* tunes in it.
@@ -105,7 +105,14 @@ them:
   this shape`. A tick *reads* a row, a tool's flags *are* what they are, and
   the row that stops an effect *sets* its register back.
 - **nothing.** `it states nothing about X` and `and no form is the format` are
-  a negation standing where the sentence that says what is there belongs.
+  a negation in place of the sentence that says what is there.
+- **stands.** `What stands today` is `The format today`, and `the end code
+  stands where the output reaches O` is `the end code comes where the output
+  reaches O`. A value *is* where it is, a block *comes* before another, a
+  figure *remains* as it was measured.
+- **touches.** `What building it touches` is `What building it changes`, and
+  `no step above touches it` is `every step above leaves it as it was`. A
+  step *reads* or *writes* a value, and a change *edits* a file.
 
 ## One negative at a time
 
@@ -145,8 +152,8 @@ be matched. The log is what has been struck so far.
 | `the text form`, `the table form` | `JSON`, `CSV` |
 | `a timer no row uses opens none` | `each timer a row uses opens a table` |
 | `Writing a tune down is a separate job, and a form does it.` | dropped; the paragraph below it defines a form |
-| `A form is the structure written down` | `A form is an encoding of the structure`; `written down` is a metaphor for encoded, struck wherever it stood |
-| `a blank line belongs to no block and is not read` | `a reader skips a blank line`; a `no X` where the operation has a name, struck wherever it stood |
+| `A form is the structure written down` | `A form is an encoding of the structure`; `written down` is a metaphor for encoded, struck wherever it appeared |
+| `a blank line belongs to no block and is not read` | `a reader skips a blank line`; a `no X` where the operation has a name, struck wherever it appeared |
 | `Each player names the version of this it reads.` | `A player is a separate program, and pins a version of this format.` |
 | `a table of its own` | `a table` |
 | `for a reader who would rather open one in a spreadsheet` | `for reading in a spreadsheet` |
@@ -161,6 +168,8 @@ be matched. The log is what has been struck so far.
 | `YMXS provides two of the pieces already` | `Two parts of that are defined already` |
 | `The selection is what is left to define` | `The selection is left to define` |
 | `a checkout of one of those commits carries the LICENSE` | `a checkout of one of those commits includes the LICENSE` |
+| `What stands today` | `The format today`; *stand* in every form, struck wherever it appeared, `stand-in` the noun excepted |
+| `What building it touches` | `What building it changes`; *touch* in every form, struck wherever it appeared |
 
 ## A specification defines operations
 
@@ -187,6 +196,14 @@ sentence carrying it is reworded away.
 Two things in one table cell get a row each, and a heading that covers two
 subjects gets split. A column means one thing from top to bottom; where a row
 needs a different convention, the cell says so.
+
+## Layout of a document
+
+A new document has the [layout YMXR defines][layout]: the point first, the
+task before the background, questions with their answers, and long tables
+in an appendix.
+
+[layout]: https://github.com/odipar/YMXR/blob/main/AGENTS.md#layout-of-a-document
 
 ## Shape
 
