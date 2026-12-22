@@ -29,8 +29,8 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
    covers the files in it: the BSD 3-Clause License for the ST4
    compressor derived from Einar Saukas' ZX1, the free-use condition for
    the decompressors, players and tools, and the ST-Sound notices for the
-   LHA depacker. YMXR, DTX and ST4 contain the successors of those files
-   under the same terms.
+   LHA depacker. YMXS, YMXR, DTX and ST4 contain the successors of those
+   files under the same terms.
 
 4. PRESENTATION EXAMPLES. The .ymxr and .sndh files in
    doc/presentations/silly_venture contain Wicked Polygons by
@@ -54,4 +54,4 @@ Attribution
   by Haruhiko Okumura (1991) and Kerwin F. Medina (1996).
 * Steven Tattersall's minymiser inspired the player.
 * SNDH is the Atari ST scene's shared music container. YMXR writes
-  SNDH files in revision 2.2 of the format (doc/BINARIES.md 3 in YMXR).
+  SNDH files (doc/BINARIES.md 3 in YMXR).

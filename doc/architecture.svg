@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 968" role="img" aria-labelledby="title desc" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title id="title">How YMXS, YMXR, DTX, ST4 and MAAT bring a tune to the chips of the Atari ST</title>
-  <desc id="desc">Top to bottom, five projects: YMXS defines a tune and its playback, YMXR encodes and plays it, DTX stores the tables, and ST4 or MAAT packs their changing columns. Left to right: the PC, the file, the Atari ST. Frame rows go down through all of them on the PC, across in the file and up on the ST, where the 68000 decodes them into rings and writes a row to the MFP timers and the YM2149 at each frame. Sources cross at the DTX level uncompressed, and each timer interrupt writes one of their values to the YM2149.</desc>
+  <desc id="desc">Top to bottom, five projects: YMXS defines a tune and its playback, YMXR encodes and plays it, DTX stores the tables, and ST4 or MAAT packs their changing columns. Left to right: the PC, the file, the Atari ST. Frame rows go down through all of them on the PC, across in the file and up on the ST, where the 68000 decodes them into rings and writes a row to the MFP timers and the YM2149 at each frame. Sources cross at the DTX level uncompressed, and each timer interrupt writes one of their rows to the YM2149.</desc>
   <style>
       .m{font-family:Menlo,Consolas,'Courier New',monospace;font-size:13.5px}
       .ground{fill:#fdfcf8;stroke:#d9d6cc}
@@ -108,7 +108,7 @@
   <text x="226.0" y="195" class="mut" font-size="13" text-anchor="middle">tracker</text>
   <path d="M226 208V256" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
   <rect x="270" y="150" width="84" height="58" rx="6" class="box flow" stroke-width="1.25"/>
-  <text x="312.0" y="175" class="ink" font-size="15" font-weight="700" text-anchor="middle">YM5, YM6</text>
+  <text x="312.0" y="175" class="ink" font-size="15" font-weight="700" text-anchor="middle">YM3, 5, 6</text>
   <text x="312.0" y="195" class="mut" font-size="13" text-anchor="middle">dumps</text>
   <path d="M312 208V256" class="flow" fill="none" stroke-width="2.25" stroke-linejoin="round" marker-end="url(#thin)"/>
   <rect x="360" y="150" width="84" height="58" rx="6" class="box flow" stroke-width="1.25"/>
@@ -253,7 +253,7 @@
   <text x="776" y="420" class="ymxr" font-size="17" font-weight="700">Timer tick</text>
   <text x="776" y="441" class="ink" font-size="15">Reads one source row,</text>
   <text x="776" y="460" class="ink" font-size="15">applies any mapping,</text>
-  <text x="776" y="479" class="ink" font-size="15">and writes the value</text>
+  <text x="776" y="479" class="ink" font-size="15">and writes its values</text>
   <rect x="968" y="396" width="192" height="106" rx="6" class="box s-ymxr" stroke-width="1.75"/>
   <text x="982" y="420" class="ymxr" font-size="17" font-weight="700">Frame</text>
   <text x="982" y="441" class="ink" font-size="15">Reads one row: sets the</text>

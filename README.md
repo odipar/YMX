@@ -17,7 +17,7 @@ stays packed in memory and is unpacked as it plays.
 2. [Make a copy that loops][edit].
 3. [Put both in one program][set] and switch between them on the ST.
 
-For a YM5 or YM6 file, see [where the import sets the loop][import].
+For a YM3, YM5 or YM6 file, see [where the import sets the loop][import].
 
 [play]: https://github.com/odipar/YMXR#play-a-tune
 [edit]: https://github.com/odipar/YMXS#edit-loop
@@ -46,8 +46,9 @@ packed tune and the player. On the ST it comes back up to the chips.
 | [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
 | [MAAT](https://github.com/odipar/MAAT) | A packing for less memory or fewer cycles |
 
-**When does the player run?** Once a frame, from the vertical blank or
-Timer C, and at each interrupt of a timer that plays a source.
+**When does the player run?** Once a frame, from the vertical blank or a
+timer, and at each interrupt of a timer that plays a source. The timer for
+the frame is Timer C, or Timer D if the tune uses Timer C.
 
 **Does a game need a player for each tune?** No. Make one player for the
 tunes of the game, and load [each tune from a separate file][game].
