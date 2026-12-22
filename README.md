@@ -3,15 +3,17 @@
 Write a tune in the **[RhYMe](https://rhyme.st/)** tracker and play it
 on an Atari ST or in the Hatari emulator.
 
-RhYMe exports a **YMXS** file. **YMXR** turns it into an ST program, or
-into music for [your game or demo][game] that unpacks as it plays.
+RhYMe exports the tune as a **YMXS** file. **YMXR** turns that file into
+an ST program, or into music for [your game or demo][game]. The music
+stays packed in memory and is unpacked as it plays.
 
 <a id="play-a-tune"></a>
 <a id="what-can-i-do-with-the-music"></a>
 
 ## Where to start
 
-1. [Play *Hydrophobic Sealant*][play] by Steen.
+1. [Play *Hydrophobic Sealant*][play] by Steen. The RhYMe export is
+   supplied.
 2. [Make a copy that loops][edit].
 3. [Put both in one program][set] and switch between them on the ST.
 
@@ -47,8 +49,8 @@ packed tune and the player. On the ST it comes back up to the chips.
 **When does the player run?** Once a frame, from the vertical blank or
 Timer C, and at each interrupt of a timer that plays a source.
 
-**Does a game need a player for each tune?** No. One player can play
-them all, each [from a separate file][game].
+**Does a game need a player for each tune?** No. Make one player for the
+tunes of the game, and load [each tune from a separate file][game].
 
 <a id="why-does-one-tune-use-two-table-formats"></a>
 
@@ -56,8 +58,9 @@ them all, each [from a separate file][game].
 <summary>How the player stores music</summary>
 
 The player unpacks the columns that change into ring buffers, ahead of
-time. A constant column is stored once. A timer tick reads an unpacked
-DTX1 table, or [copies register values from the frame][copy].
+time. A column with one value throughout is stored once. A timer tick
+reads its samples from an unpacked DTX1 table, or
+[copies register values from the frame][copy].
 
 [copy]: https://github.com/odipar/YMXS/blob/main/doc/SPEC.md#38-copy-from-frame
 
@@ -73,7 +76,8 @@ adds the matching decoder to the SNDH file.
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
 | `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for the fewest cycles |
 
-For a file in the older DTX2, convert the YMXS tune or YM dump again.
+DTX2 is the older format, with ST4 for every column. To replace a DTX2
+file, convert its YMXS tune or YM dump again.
 [Experiments][experiments] and [playback costs][costs] compare the
 formats.
 
@@ -91,7 +95,7 @@ formats.
 
 Start from the [YMXS playback rules and examples][rules]. Load every row
 first, or [stream the table][packing] as YMXR does. Keep the source rows
-in memory for the ticks.
+in memory, because the ticks read them.
 
 A game effect on a free timer can still write a register the music uses.
 Decide which voices it may interrupt and what to restore afterwards.
@@ -110,9 +114,11 @@ Decide which voices it may interrupt and what to restore afterwards.
 **Where is the manual of my version?** At the release tag, in the
 repository of the tool.
 
-**Which release reads my file?** Compare `version` in the
-[YMXS file][s], or the version word in the [YMXR header][r]. For `.ymx`,
-use [YMXR 0.3.12][old], the last release that reads it.
+**Which release reads my file?** That depends on the version of the file.
+Look for `version` in a [YMXS file][s], or for the version word in a
+[YMXR header][r]. For an old `.ymx` file, use [YMXR 0.3.12][old], the last
+release that reads it. For a new conversion, start from the YMXS file or
+the YM dump.
 
 **Where is the earlier work?** The
 [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)
