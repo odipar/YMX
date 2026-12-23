@@ -92,7 +92,7 @@
   <text x="28" y="825" class="ink" font-size="14">the default</text>
   <text x="28" y="878" class="maat" font-size="24" font-weight="800">MAAT</text>
   <text x="28" y="899" class="ink" font-size="14">packs columns,</text>
-  <text x="28" y="917" class="ink" font-size="14">smaller or faster</text>
+  <text x="28" y="917" class="ink" font-size="14">smaller, faster or both</text>
 
   <!-- the three places -->
   <text x="188" y="34" class="head" font-size="20" font-weight="800">On the PC</text>
