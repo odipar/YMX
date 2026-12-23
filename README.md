@@ -79,9 +79,9 @@ adds the matching decoder to the SNDH file.
 | `-dtx7` | DTX7 | MAAT | MAAT for all columns together, with the fewest cycles on average |
 
 With `-dtx7` ten tunes needed 17.7% less memory than with `-dtx3`, and a
-play call 25.0% fewer cycles on average ([measured][dtx7]).
-[Experiments][experiments] and [playback costs][costs] compare the other
-formats.
+play call 25.0% fewer cycles on average ([measured][dtx7]). The option
+needs a YMXR after 0.43.0. [Experiments][experiments] and
+[playback costs][costs] compare the other formats.
 
 DTX2 is the older format, with ST4 for every column. To replace a DTX2
 file, convert its YMXS tune or YM dump again.
