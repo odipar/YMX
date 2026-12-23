@@ -92,7 +92,7 @@
   <text x="28" y="825" class="ink" font-size="14">the default</text>
   <text x="28" y="878" class="maat" font-size="24" font-weight="800">MAAT</text>
   <text x="28" y="899" class="ink" font-size="14">packs columns,</text>
-  <text x="28" y="917" class="ink" font-size="14">smaller or faster</text>
+  <text x="28" y="917" class="ink" font-size="14">smaller, faster or both</text>
 
   <!-- the three places -->
   <text x="188" y="34" class="head" font-size="20" font-weight="800">On the PC</text>
@@ -164,7 +164,7 @@
   <path d="M444 584H474" class="flow" fill="none" stroke-width="2.25" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#thin)"/>
   <rect x="482" y="628" width="226" height="294" rx="6" class="box s-dtx" stroke-width="1.75"/>
   <text x="496" y="652" class="dtx" font-size="17" font-weight="700">Tune table</text>
-  <text x="496" y="674" class="ink" font-size="15">DTX3 to DTX6: constants,</text>
+  <text x="496" y="674" class="ink" font-size="15">DTX3 to DTX7: constants,</text>
   <text x="496" y="693" class="ink" font-size="15">and each changing column</text>
   <text x="496" y="712" class="ink" font-size="15">packed by one of these:</text>
 
@@ -186,7 +186,7 @@
   <text x="246" y="879" class="maat" font-size="17" font-weight="700">MAAT packer</text>
   <text x="246" y="900" class="ink" font-size="15">whole-byte tokens</text>
   <rect x="494" y="855" width="202" height="62" rx="6" class="b-maat s-maat" stroke-width="1.75"/>
-  <text x="508" y="879" class="maat" font-size="17" font-weight="700">DTX4, DTX5, DTX6</text>
+  <text x="508" y="879" class="maat" font-size="17" font-weight="700">DTX4 to DTX7</text>
   <text x="508" y="900" class="ink" font-size="15">packed columns</text>
   <rect x="764" y="855" width="300" height="62" rx="6" class="box s-maat" stroke-width="1.75"/>
   <text x="778" y="879" class="maat" font-size="17" font-weight="700">MAAT decoder</text>
@@ -267,7 +267,7 @@
   <text x="776" y="630" class="dtx" font-size="17" font-weight="700">The table reader</text>
   <text x="776" y="653" class="ink" font-size="15">Reads a row of the rings in</text>
   <text x="776" y="672" class="ink" font-size="15">RAM at each frame, and</text>
-  <text x="776" y="691" class="ink" font-size="15">refills one column at most</text>
+  <text x="776" y="691" class="ink" font-size="15">refills the columns in turn</text>
   <text x="776" y="710" class="ink" font-size="15">for the frames to come</text>
   <rect x="983" y="622" width="17" height="14" rx="1.5" class="cell"/>
   <rect x="1002" y="622" width="17" height="14" rx="1.5" class="cell"/>
