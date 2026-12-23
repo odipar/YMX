@@ -44,7 +44,7 @@ packed tune and the player. On the ST it comes back up to the chips.
 | [YMXR](https://github.com/odipar/YMXR) | The encoder and the 68000 player |
 | [DTX](https://github.com/odipar/DTX) | The tables in the file, and their 68000 reader |
 | [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
-| [MAAT](https://github.com/odipar/MAAT) | A packing for less memory or fewer cycles |
+| [MAAT](https://github.com/odipar/MAAT) | A packing for less memory, fewer cycles or both |
 
 **When does the player run?** Once a frame, from the vertical blank or a
 timer, and at each interrupt of a timer that plays a source. The timer for
@@ -75,17 +75,22 @@ adds the matching decoder to the SNDH file.
 | `-dtx3` (default) | DTX3 | [ST4](https://github.com/odipar/ST4) | ST4 |
 | `-dtx4` | DTX4 | [MAAT](https://github.com/odipar/MAAT) | MAAT without nested calls |
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
-| `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for the fewest cycles |
+| `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for fewer cycles |
+| `-dtx7` | DTX7 | MAAT | MAAT for all columns together, with the fewest cycles on average |
+
+With `-dtx7` ten tunes needed 17.7% less memory than with `-dtx3`, and a
+play call 25.0% fewer cycles on average ([measured][dtx7]).
+[Experiments][experiments] and [playback costs][costs] compare the other
+formats.
 
 DTX2 is the older format, with ST4 for every column. To replace a DTX2
 file, convert its YMXS tune or YM dump again.
-[Experiments][experiments] and [playback costs][costs] compare the
-formats.
 
 </details>
 
 [enc]: https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go
 [bind]: https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go
+[dtx7]: https://github.com/odipar/YMXR/blob/main/doc/dtx7.md#summary
 [experiments]: https://github.com/odipar/YMXR/blob/main/doc/experiments.md
 [costs]: https://github.com/odipar/YMXR/blob/main/doc/performance.md
 
