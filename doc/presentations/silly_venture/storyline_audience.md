@@ -1,7 +1,13 @@
 # YMX - streaming chiptunes on the Atari ST
 
 The [slides](main.pptx) follow a RhYMe song from notes to YM2149 writes.
-Figures date from the talk. See the [release timeline][timeline].
+See the [release timeline][timeline].
+
+The slides and the numbers are of November 2026. The slides were last
+changed on 14 November, when the latest releases were YMXR 0.15.0, YMXS
+0.7.1 and DTX 0.12.0. The four SVG figures are of 19 December 2026 (YMXR
+0.41.1). For the current formats see the
+[project guide](../../../README.md#projects).
 
 ## 1. RhYMe and YMX on the Atari ST
 
@@ -92,6 +98,7 @@ ST4 streams are bits, literals, byte offsets and word offsets.
 |---|---|---:|
 | ST1, reading ZX1 | `move.b (a2)+,(a1)+` | 1 |
 | ST4, two-byte unit | `move.w (a3)+,(a1)+` | 2 |
+| ST4, four-byte unit | `move.l (a3)+,(a1)+` | 4 |
 
 ZX0 and ZX1 by Einar Saukas
 
@@ -245,7 +252,11 @@ the timer running and row 3 stops it before writing 12.
 
 92.0% smaller
 
-SNDH with player · 123,752 bytes
+The DTX image is the packed frame table (100,604 bytes) and its 68000
+reader (1,476 bytes). The tune file has the same table without the
+reader, and 432 bytes of header, index and sources.
+
+[SNDH with player](Wicked%20Polygons.sndh) · 123,752 bytes
 
 | SNDH component | Bytes |
 |---|---:|
@@ -256,7 +267,7 @@ SNDH with player · 123,752 bytes
 
 Pack with `-k1 -m780 -copies`. Build the SNDH with `-link`.
 
-Standalone YMXR tune · 101,036 bytes
+[Standalone YMXR tune](Wicked%20Polygons.ymxr) · 101,036 bytes
 
 Compare the uncompressed YM6 and DTX image on the same scale. Below the
 chart, show the SNDH total and a bar split by component size. Match the
@@ -308,75 +319,19 @@ for individual releases.
 
 ## 15. A RhYMe song on the Atari ST
 
-Open [`Imperium.rhs`][rhyme-imperium], iSo's YM remake of Madeon's
-*Imperium*. Show the pattern in RhYMe, export it as `IMPERIUM.PRG`
-and play a short excerpt on the ST or in Hatari.
+The last slide has *Hydrophobic Sealant* by Steen / Soep, as
+`HYDROPHO.PRG`. Its RhYMe export is `doc/tunes/hydrophobic.ymxs` in YMXS.
+[Make the program](https://github.com/odipar/YMXR#play-a-tune), and play
+a short excerpt on the ST or in Hatari.
 
 Claude Code wrote most of the suite under Robbert van Dalen's
 direction. [YMX attribution][credits]
 
 [ym]: https://www.lynn3686.com/ym3456_tidy.html
-[ym1-reference]: https://www.worldofsam.org/products/ym-player
-[ym7]: https://github.com/arnaud-carre/sndh-player#why
-[import]: https://github.com/odipar/YMXS/blob/main/doc/ym.md
 [minymiser]: https://clarets.org/steve/projects/minymiser.html
-[zx0]: https://github.com/einar-saukas/ZX0
-[zx1]: https://github.com/einar-saukas/ZX1
-[zx1-encoder]: https://github.com/einar-saukas/ZX1/blob/main/src/compress.c#L45-L71
-[zx1-decoder]: https://github.com/einar-saukas/ZX1/blob/main/src/dzx1.c#L32-L60
-[st1]: https://github.com/odipar/ST1
-[st4]: https://github.com/odipar/ST4
 [ymxs]: https://github.com/odipar/YMXS/blob/main/doc/SPEC.md
 [ymxs-json]: https://github.com/odipar/YMXS/blob/aa54377/doc/json.md
 [ymxs-csv]: https://github.com/odipar/YMXS/blob/aa54377/doc/csv.md
-[drum]: https://github.com/odipar/YMXS/blob/main/doc/tunes/digidrum.json
-[dtx]: https://github.com/odipar/DTX
-[ymx-family]: https://github.com/odipar/YMX#projects
-[players]: https://github.com/odipar/YMX#building-another-player
 [credits]: https://github.com/odipar/YMX#license-and-attribution
 [timeline]: ymx-storyline.md#development-timeline
-[rhyme]: https://github.com/sandord/rhyme
-[rhyme-effects]: https://github.com/sandord/rhyme/blob/main/spec/file-formats/ymxs_export_spec.md#the-effects
-[rhyme-export]: https://github.com/sandord/rhyme/blob/main/spec/file-formats/ymxs_export_spec.md
-[rhyme-ymx]: https://github.com/sandord/rhyme/commit/1c6990c5
-[rhyme-ymxr]: https://github.com/sandord/rhyme/commit/129ecb87
-[rhyme-demo]: https://github.com/sandord/rhyme/blob/main/examples/songs/Doclands/Deeper%20-%20DDrums.rhs
-[st1-streaming]: https://github.com/odipar/ST1#use-case-streaming-ym6
-[dtx-refill]: https://github.com/odipar/DTX/blob/main/doc/abi.md#4-dtx2-and-dtx3-the-turn
-[st4-copy]: https://github.com/odipar/ST4/blob/fbf3234/doc/decoders.md#the-copy-ladders
-[ymxr-playback]: https://github.com/odipar/YMXR/blob/e89556f/README.md#reading-and-playback
-[ymxr-performance]: https://github.com/odipar/YMXR/blob/e89556f/doc/performance.md#the-play-call
-[ymxr-ticks]: https://github.com/odipar/YMXR/blob/4a801e0/doc/performance.md#a-tick
-[ymxr-cycle-rig]: https://github.com/odipar/YMXR/blob/4a801e0/68k/test/emu/test_ymxr.py
-[ymxr-fixtures]: https://github.com/odipar/YMXR/blob/e89556f/doc/conformance/SOURCES.md
-[minymiser-decoder]: https://github.com/tattlemuss/minymiser/blob/master/player/ymp.s#L103-L176
-[st1-copy]: https://github.com/odipar/ST1/blob/96cddfa/68k/ST1_wrap.S#L204-L220
-[rhyme-tone]: https://github.com/sandord/rhyme/blob/5916db76/RhYMe/src/RhYMe.Core/Model/TonePeriodTable.cs
-[minymiser-format]: https://github.com/tattlemuss/minymiser#minymiser
-[ymxr-columns]: https://github.com/odipar/YMXR/blob/e89556f/doc/SPEC.md#1-the-columns
-
-[leonard-scene]: https://demozoo.org/sceners/2527/
 [tat-scene]: https://atariscne.org/news/index.php/in-the-spotlight-the-tat-avena-blog
-[zx0-st-credit]: https://www.atarimania.com/games/atari-st-games-adam-is-me-41592
-
-[synergy-3d]: https://demozoo.org/productions/169403/
-[synergy-ym]: https://d-bug.me/mirror/pigwa/stuff/collections/atari_forever/Ym/index/33.html
-[ym-import-slots]: https://github.com/odipar/YMXS/blob/main/doc/ym.md#4-the-slots
-[ymxr-packer]: https://github.com/odipar/YMXR/blob/4a801e0/doc/tools.md#5-ym-to-ymxr
-
-[ymxr-pack-options]: https://github.com/odipar/YMXR/blob/4a801e0/doc/tools.md#4-the-packers-flags-and-the-padding
-[ymxr-sndh-layout]: https://github.com/odipar/YMXR/blob/4a801e0/doc/tools.md#12-ymxr-sndh
-
-[stats-st4]: https://github.com/odipar/ST4
-[stats-ymx]: https://github.com/odipar/YMX
-[stats-ymxr]: https://github.com/odipar/YMXR
-[stats-ymxs]: https://github.com/odipar/YMXS
-[stats-dtx]: https://github.com/odipar/DTX
-[claude-opus]: https://www.anthropic.com/claude/opus
-[rhyme-imperium]: https://github.com/sandord/rhyme/blob/09067cee8f7a375b5530880bc9b214dd807419f7/examples/songs/Imperium.rhs
-[ymxr-effect-rate]: https://github.com/odipar/YMXR/blob/4a801e01cf609320c971dc9d2b33150d9ab52eec/doc/SPEC.md#19-effect-rate
-[ymxr-mapping]: https://github.com/odipar/YMXR/blob/4a801e01cf609320c971dc9d2b33150d9ab52eec/doc/SPEC.md#110-mapping
-[ymxs-prescaler]: https://github.com/odipar/YMXS/blob/aa54377ad0bfa392f6f685e43510fda2106f02ab/doc/SPEC.md#33-the-rate
-[ymxr-effect-fields]: https://github.com/odipar/YMXR/blob/4a801e01cf609320c971dc9d2b33150d9ab52eec/doc/SPEC.md#18-effect
-[ymxr-target-map]: https://github.com/odipar/YMXR/blob/4a801e01cf609320c971dc9d2b33150d9ab52eec/doc/SPEC.md#21-the-targets
-[ymxr-source-index]: https://github.com/odipar/YMXR/blob/4a801e01cf609320c971dc9d2b33150d9ab52eec/doc/SPEC.md#31-the-source-index

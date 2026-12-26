@@ -4,9 +4,10 @@ YMX License
 YMX documents Atari ST tune data (YMXS), the player (YMXR), its
 tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
 
-1. THIS DOCUMENT. README.md, AGENTS.md, CLAUDE.md, the diagram
-   doc/architecture.svg and this file are Copyright (c) 2026 Robbert
-   van Dalen. Quote and cite them freely, naming YMX as the source.
+1. THE DOCUMENTS. README.md, AGENTS.md, CLAUDE.md, this file, the
+   diagram doc/architecture.svg, and the slides, notes and figures in
+   doc/presentations are Copyright (c) 2026 Robbert van Dalen. Quote and
+   cite them freely, naming YMX as the source.
 
 2. RELATED PROJECTS. Each project publishes its terms in its LICENSE.
 
@@ -18,7 +19,7 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
 
    You may implement each format freely. Acknowledge the projects
    you use in your documentation. For the ST4 decoder (DTX3), credit
-   ZX1 via ST4. For the MAAT decoder (DTX4 to DTX6), credit MAAT.
+   ZX1 via ST4. For the MAAT decoder (DTX4 to DTX7), credit MAAT.
    The ST4 and MAAT compressors have separate BSD 3-Clause notices
    in their respective projects.
 
@@ -35,7 +36,8 @@ tables (DTX) and the compression formats used by DTX (ST4 and MAAT).
 4. PRESENTATION EXAMPLES. The .ymxr and .sndh files in
    doc/presentations/silly_venture contain Wicked Polygons by
    Scavenger / Synergy. The music is outside the permission to quote
-   the documents. YMXR produced the SNDH file.
+   the documents. YMXR produced the SNDH file. Scavenger allowed the
+   distribution of these two files.
 
 Attribution
 -----------

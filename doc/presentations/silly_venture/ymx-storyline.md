@@ -3,6 +3,12 @@
 A tracker can calculate every note and volume before export. How can
 the ST play the result without unpacking the whole tune into RAM?
 
+The slides and the numbers are of November 2026. The slides were last
+changed on 14 November, when the latest releases were YMXR 0.15.0, YMXS
+0.7.1 and DTX 0.12.0. The four SVG figures are of 19 December 2026 (YMXR
+0.41.1). For the current formats see the
+[project guide](../../../README.md#projects).
+
 ## YM5 and YM6
 
 Arnaud Carré's [YM formats][ym] record register values once per frame.
@@ -44,9 +50,11 @@ register. Each tick writes one sample level until the drum ends.
 
 ## Instrument data
 
-Vibrato, arpeggio and fade need three source columns. Two set the tone
-period (low and high), one sets volume. Change the [volume lookup][fade]
-each frame without interrupting pitch.
+A source can have a tone period (two columns, low and high) and a volume
+(one column), so one tick of an arpeggio or vibrato sets both. A lookup
+table changes the volume without a change to the source. In the [fade
+example][fade] a square has a new lookup at each frame, and a chord of
+three columns plays through one lookup.
 
 ## How the four projects fit
 
