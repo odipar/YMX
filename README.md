@@ -46,9 +46,12 @@ packed tune and the player. On the ST it comes back up to the chips.
 | [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
 | [MAAT](https://github.com/odipar/MAAT) | A packing for less memory, fewer cycles or both |
 
-**When does the player run?** Once a frame, from the vertical blank or a
-timer, and at each interrupt of a timer that plays a source. The timer for
-the frame is Timer C, or Timer D if the tune uses Timer C.
+**When does the player run?** Once a frame, and at each interrupt of a
+timer that plays a source. A game makes the call for each frame. A
+program uses Timer C for it, or Timer D if the tune uses Timer C. For a
+50 Hz tune on Timer C, it uses the vertical blank in place of Timer D on a
+50 Hz colour display. A tune on Timers C and D needs a rate of 50 Hz and
+such a display.
 
 **Does a game need a player for each tune?** No. Make one player for the
 tunes of the game, and load [each tune from a separate file][game].
@@ -80,8 +83,8 @@ adds the matching decoder to the SNDH file.
 
 With `-dtx7` ten tunes needed 17.7% less memory than with `-dtx3`, and a
 play call 25.0% fewer cycles on average ([measured][dtx7]). The option
-needs a YMXR after 0.43.0. [Experiments][experiments] and
-[playback costs][costs] compare the other formats.
+needs YMXR 0.44.0 or later. The pages on [DTX4][dtx4], [DTX5][dtx5] and
+[DTX6][dtx6] compare the other formats.
 
 DTX2 is the older format, with ST4 for every column. To replace a DTX2
 file, convert its YMXS tune or YM dump again.
@@ -91,8 +94,9 @@ file, convert its YMXS tune or YM dump again.
 [enc]: https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go
 [bind]: https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go
 [dtx7]: https://github.com/odipar/YMXR/blob/main/doc/dtx7.md#summary
-[experiments]: https://github.com/odipar/YMXR/blob/main/doc/experiments.md
-[costs]: https://github.com/odipar/YMXR/blob/main/doc/performance.md
+[dtx4]: https://github.com/odipar/YMXR/blob/main/doc/dtx4.md
+[dtx5]: https://github.com/odipar/YMXR/blob/main/doc/dtx5.md
+[dtx6]: https://github.com/odipar/YMXR/blob/main/doc/dtx6.md
 
 <a id="building-another-player"></a>
 
@@ -122,9 +126,11 @@ repository of the tool.
 
 **Which release reads my file?** That depends on the version of the file.
 Look for `version` in a [YMXS file][s], or for the version word in a
-[YMXR header][r]. For an old `.ymx` file, use [YMXR 0.3.12][old], the last
-release that reads it. For a new conversion, start from the YMXS file or
-the YM dump.
+[YMXR header][r]. For a `.ymx` file of format 0.9, from YMX 0.10.0 or
+0.10.1, use [YMXR 0.3.12][old], the last release that reads it. The word
+at offset 4 of such a file is `$0009`. For a file of format 0.4 to 0.8,
+convert the YM dump of the tune again. For a new conversion, start from
+the YMXS file or the YM dump.
 
 **Where is the earlier work?** The
 [Silly Venture talk](doc/presentations/silly_venture/ymx-storyline.md)

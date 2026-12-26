@@ -50,10 +50,10 @@
 <text x="63" y="564" font-size="28" font-weight="700" text-anchor="start" fill="#134dc1">DTX5</text>
 <text x="63" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Frames · -dtx5</text>
 <text x="284" y="564" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT with optional nesting</text>
-<text x="284" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Encode live columns and record depth D</text>
+<text x="284" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">Encode live columns, each with its depth</text>
 <path d="M692 571H733m-11 -8l11 8l-11 8" stroke="#134dc1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="757" y="564" font-size="26" font-weight="700" text-anchor="start" fill="#134dc1">MAAT decoder with a stack</text>
-<text x="757" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring and D stack levels per live column</text>
+<text x="757" y="595" font-size="21" font-weight="400" text-anchor="start" fill="#112945">One ring and one stack per live column</text>
 <text x="48" y="660" font-size="23" font-weight="700" text-anchor="start" fill="#134dc1">DTX3 to DTX5</text>
 <text x="235" y="660" font-size="23" font-weight="400" text-anchor="start" fill="#112945">Store each constant column once. Only changing (live) columns need a decoder.</text>
 <text x="48" y="696" font-size="23" font-weight="700" text-anchor="start" fill="#415773">DTX2</text>

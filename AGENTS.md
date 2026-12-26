@@ -90,8 +90,8 @@ Something *uses* a resource, a bit *marks* a case, a code *selects* an option,
 a field *is* the value it encodes. Reserve *names* for what a thing is
 called.
 
-Seven stand-ins for the action are struck. YMXR has a test that reads its
-documents for them:
+Seven stand-ins for the action are struck. YMXS, YMXR, DTX, ST4 and MAAT
+each have a test that reads the documents for them:
 
 - **holds.** `what a tune holds` is `the tune data structure`. A table *has*
   columns, a register *keeps* a value, a file *has* tunes in it.
@@ -136,8 +136,8 @@ the thing, that name goes in the heading: `JSON`, not `The text form`.
 ## Struck in review
 
 Every remark on a sentence lands here on the day it is made. A repository
-with a test adds the phrase to the ban list of `HouseStyleTest` where it can
-be matched. The log is what has been struck so far.
+with a test adds an entry to its STRUCK.md where the phrase can be matched.
+The table is the log so far.
 
 | struck | now |
 |---|---|
