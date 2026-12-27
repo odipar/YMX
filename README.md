@@ -43,8 +43,8 @@ packed tune and the player. On the ST it comes back up to the chips.
 | [YMXS](https://github.com/odipar/YMXS) | The tune as text, and the rules of its playback |
 | [YMXR](https://github.com/odipar/YMXR) | The encoder and the 68000 player |
 | [DTX](https://github.com/odipar/DTX) | The tables in the file, and their 68000 reader |
-| [ST4](https://github.com/odipar/ST4) | The default packing of the changing columns |
-| [MAAT](https://github.com/odipar/MAAT) | A packing for less memory, fewer cycles or both |
+| [MAAT](https://github.com/odipar/MAAT) | The default packing of the changing columns |
+| [ST4](https://github.com/odipar/ST4) | The packing for `-dtx3`, the default until YMXR 0.45.0 |
 
 **When does the player run?** Once a frame, and at each interrupt of a
 timer that plays a source. A game makes the call for each frame. A
@@ -75,16 +75,17 @@ adds the matching decoder to the SNDH file.
 
 | Option | Format | Encoder | 68000 decoder |
 |---|---|---|---|
-| `-dtx3` (default) | DTX3 | [ST4](https://github.com/odipar/ST4) | ST4 |
-| `-dtx4` | DTX4 | [MAAT](https://github.com/odipar/MAAT) | MAAT without nested calls |
+| `-dtx7` (default) | DTX7 | [MAAT](https://github.com/odipar/MAAT) | MAAT for all columns together, with the fewest cycles on average |
+| `-dtx3` | DTX3 | [ST4](https://github.com/odipar/ST4) | ST4 |
+| `-dtx4` | DTX4 | MAAT | MAAT without nested calls |
 | `-dtx5` | DTX5 | MAAT | MAAT with support for nested calls |
 | `-dtx6` | DTX6 | MAAT | MAAT in its jump form, for fewer cycles |
-| `-dtx7` | DTX7 | MAAT | MAAT for all columns together, with the fewest cycles on average |
 
 With `-dtx7` ten tunes needed 17.7% less memory than with `-dtx3`, and a
-play call 25.0% fewer cycles on average ([measured][dtx7]). The option
-needs YMXR 0.44.0 or later. The pages on [DTX4][dtx4], [DTX5][dtx5] and
-[DTX6][dtx6] compare the other formats.
+play call 25.0% fewer cycles on average ([measured][dtx7]). It is the
+default since YMXR 0.46.0. The pages on [DTX4][dtx4], [DTX5][dtx5] and
+[DTX6][dtx6] compare the other formats, and a [diagram][choice] leads
+from a few questions to an output and its options.
 
 DTX2 is the older format, with ST4 for every column. To replace a DTX2
 file, convert its YMXS tune or YM dump again.
@@ -92,6 +93,7 @@ file, convert its YMXS tune or YM dump again.
 </details>
 
 [enc]: https://github.com/odipar/YMXR/blob/main/go/ymxr/tune.go
+[choice]: https://github.com/odipar/YMXR#choice
 [bind]: https://github.com/odipar/YMXR/blob/main/go/sndh/bound.go
 [dtx7]: https://github.com/odipar/YMXR/blob/main/doc/dtx7.md#summary
 [dtx4]: https://github.com/odipar/YMXR/blob/main/doc/dtx4.md
