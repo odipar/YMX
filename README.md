@@ -46,6 +46,28 @@ packed tune and the player. On the ST it comes back up to the chips.
 | [MAAT](https://github.com/odipar/MAAT) | The default packing of the changing columns |
 | [ST4](https://github.com/odipar/ST4) | The packing for `-dtx3`, the default until YMXR 0.45.0 |
 
+<a id="version-10"></a>
+
+### Version 1.0
+
+The five projects have the number 1.0.0 together, and these releases
+work with each other:
+
+| Project | Release | What it contains |
+|---|---|---|
+| [MAAT](https://github.com/odipar/MAAT) | [`go/v1.0.0`](https://github.com/odipar/MAAT/releases/tag/go/v1.0.0) | The packer, and its decoders for the 68000 |
+| [DTX](https://github.com/odipar/DTX) | [`v1.0.0`](https://github.com/odipar/DTX/releases/tag/v1.0.0) | The tables, and their readers for the 68000 |
+| [YMXS](https://github.com/odipar/YMXS) | [`v1.0.0`](https://github.com/odipar/YMXS/releases/tag/v1.0.0) | The tune as text, and the rules of its playback |
+| [YMXR](https://github.com/odipar/YMXR) | [`v1.0.0`](https://github.com/odipar/YMXR/releases/tag/v1.0.0) | The encoder, and the 68000 player |
+| [YMX](https://github.com/odipar/YMX) | [`v1.0.0`](https://github.com/odipar/YMX/releases/tag/v1.0.0) | The overview of the projects |
+
+The formats are complete. Every later release 1.x reads the files that
+1.0.0 writes. ST4 keeps a separate number, and DTX 1.0.0 uses its
+release 0.1.11.
+
+The player was tested on an emulated 68000 and in Hatari, and not yet on
+an Atari ST.
+
 **When does the player run?** Once a frame, and at each interrupt of a
 timer that plays a source. A game makes the call for each frame. A
 program uses Timer C for it, or Timer D if the tune uses Timer C. For a
